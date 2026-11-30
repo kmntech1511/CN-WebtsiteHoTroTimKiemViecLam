@@ -47,7 +47,7 @@
             <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "ChungChi" ? "active" : "")" asp-area="Admin" asp-controller="ChungChi" asp-action="Index">Chứng chỉ</a>
 
             <span class="admin-label">THỐNG KÊ</span>
-            <a class="admin-nav-item" href="#">Người tìm việc</a>
+            <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "HoSoAdmin" ? "active" : "")" asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index">Người tìm việc</a>
         </aside>
 
         <main class="admin-content">

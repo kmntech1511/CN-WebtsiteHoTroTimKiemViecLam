@@ -89,6 +89,99 @@
     font-weight: 700;
 }
 
+.admin-table-subtext {
+    color: var(--muted);
+    display: block;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.admin-empty-cell {
+    color: var(--muted);
+    padding: 35px !important;
+    text-align: center !important;
+}
+
+.admin-filter-panel {
+    margin-top: 28px;
+}
+
+.admin-filter-form {
+    align-items: end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.admin-filter-field {
+    display: grid;
+    gap: 7px;
+    min-width: 220px;
+}
+
+.admin-filter-field label {
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.admin-filter-field input,
+.admin-filter-field select {
+    border: 1px solid #d7e0ec;
+    border-radius: 7px;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    padding: 10px 12px;
+}
+
+.admin-stat-grid-five {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.admin-report-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 28px;
+}
+
+.admin-report-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.admin-report-list div {
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 12px;
+}
+
+.admin-report-list div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.admin-report-list span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-report-list strong {
+    color: var(--ink);
+    font-size: 20px;
+}
+
+@media (max-width: 800px) {
+    .admin-stat-grid-five,
+    .admin-report-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 .admin-table-actions {
     white-space: nowrap;
 }
