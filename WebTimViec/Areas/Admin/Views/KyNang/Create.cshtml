@@ -1,0 +1,53 @@
+@model WebTimViec.Models.Admin.KyNangAdminViewModel
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thêm kỹ năng";
+}
+
+<div class="admin-page-heading">
+    <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+    <h1>Thêm kỹ năng</h1>
+    <p>Tạo kỹ năng mới cho người dùng lựa chọn trong hồ sơ.</p>
+</div>
+
+<section class="admin-panel admin-form-panel">
+    <form class="admin-nhomnganh-form" action="@Url.Action("Create", "KyNang", new { area = "Admin" })" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="form-validation"></div>
+
+        <div class="admin-form-grid">
+            <div class="form-group admin-form-field-wide">
+                <label asp-for="TenKyNang"></label>
+                <input asp-for="TenKyNang" />
+                <span asp-validation-for="TenKyNang" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group admin-form-field-wide">
+                <label asp-for="LoaiKyNang"></label>
+                <input asp-for="LoaiKyNang" placeholder="Ví dụ: Kỹ năng chuyên môn" />
+                <span asp-validation-for="LoaiKyNang" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group admin-form-field-wide">
+                <label asp-for="MoTa"></label>
+                <textarea asp-for="MoTa" rows="4"></textarea>
+                <span asp-validation-for="MoTa" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group form-group-checkbox admin-form-field-wide">
+                <label asp-for="TrangThai">Hiển thị kỹ năng trên hệ thống</label>
+                <input asp-for="TrangThai" />
+            </div>
+        </div>
+
+        <div class="admin-form-actions">
+            <a class="admin-secondary-button" href="@Url.Action("Index", "KyNang", new { area = "Admin" })">Hủy</a>
+            <button class="admin-primary-button" type="submit">Lưu kỹ năng</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
