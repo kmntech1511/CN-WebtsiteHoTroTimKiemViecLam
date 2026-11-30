@@ -43,7 +43,7 @@
 
             <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "NganhNghe" ? "active" : "")" asp-area="Admin" asp-controller="NganhNghe" asp-action="Index">Ngành nghề</a>
             <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "KyNang" ? "active" : "")" asp-area="Admin" asp-controller="KyNang" asp-action="Index">Kỹ năng</a>
-            <a class="admin-nav-item" href="#">Bằng cấp</a>
+            <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "BangCap" ? "active" : "")" asp-area="Admin" asp-controller="BangCap" asp-action="Index">Bằng cấp</a>
             <a class="admin-nav-item" href="#">Chứng chỉ</a>
 
             <span class="admin-label">THỐNG KÊ</span>

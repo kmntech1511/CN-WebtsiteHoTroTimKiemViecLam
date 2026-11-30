@@ -1,0 +1,69 @@
+@model IEnumerable<WebTimViec.Models.Entities.BangCap>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Bằng cấp";
+}
+
+<div class="admin-page-heading admin-heading-row">
+    <div>
+        <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+        <h1>Bằng cấp</h1>
+        <p>Quản lý danh mục bằng cấp được sử dụng trong hồ sơ.</p>
+    </div>
+    <a class="admin-primary-button" href="@Url.Action("Create", "BangCap", new { area = "Admin" })">+ Thêm bằng cấp</a>
+</div>
+
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="admin-alert success">@message</div>
+}
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="admin-alert error">@errorMessage</div>
+}
+
+<section class="admin-panel admin-table-panel">
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Tên bằng cấp</th>
+                    <th>Cấp độ</th>
+                    <th>Mô tả</th>
+                    <th>Hồ sơ sử dụng</th>
+                    <th>Trạng thái</th>
+                    <th class="admin-table-actions">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var degree in Model)
+                {
+                    <tr>
+                        <td class="admin-table-name">@degree.TenBangCap</td>
+                        <td>@(string.IsNullOrWhiteSpace(degree.CapDo) ? "Chưa xác định" : degree.CapDo)</td>
+                        <td>@(string.IsNullOrWhiteSpace(degree.MoTa) ? "Chưa có mô tả" : degree.MoTa)</td>
+                        <td>@degree.CoBangCaps.Count</td>
+                        <td>
+                            <span class="admin-status @(degree.TrangThai ? "active" : "inactive")">
+                                @(degree.TrangThai ? "Đang hoạt động" : "Đang ẩn")
+                            </span>
+                        </td>
+                        <td class="admin-table-actions">
+                            <a class="admin-action-link" href="@Url.Action("Edit", "BangCap", new { area = "Admin", id = degree.MaBangCap })">Sửa</a>
+                            <form action="@Url.Action("ToggleStatus", "BangCap", new { area = "Admin", id = degree.MaBangCap })" method="post" class="admin-inline-form">
+                                @Html.AntiForgeryToken()
+                                <button class="admin-action-button" type="submit">@(degree.TrangThai ? "Ẩn" : "Hiện")</button>
+                            </form>
+                            <form action="@Url.Action("Delete", "BangCap", new { area = "Admin", id = degree.MaBangCap })" method="post" class="admin-inline-form" onsubmit="return confirm('Bạn có chắc muốn xóa bằng cấp này không?');">
+                                @Html.AntiForgeryToken()
+                                <button class="admin-action-button danger" type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

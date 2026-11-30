@@ -1,0 +1,53 @@
+@model WebTimViec.Models.Admin.BangCapAdminViewModel
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thêm bằng cấp";
+}
+
+<div class="admin-page-heading">
+    <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+    <h1>Thêm bằng cấp</h1>
+    <p>Tạo bằng cấp mới cho người dùng lựa chọn trong hồ sơ.</p>
+</div>
+
+<section class="admin-panel admin-form-panel">
+    <form class="admin-nhomnganh-form" action="@Url.Action("Create", "BangCap", new { area = "Admin" })" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="form-validation"></div>
+
+        <div class="admin-form-grid">
+            <div class="form-group admin-form-field-wide">
+                <label asp-for="TenBangCap"></label>
+                <input asp-for="TenBangCap" />
+                <span asp-validation-for="TenBangCap" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group admin-form-field-wide">
+                <label asp-for="CapDo"></label>
+                <input asp-for="CapDo" placeholder="Ví dụ: Đại học, Cao đẳng" />
+                <span asp-validation-for="CapDo" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group admin-form-field-wide">
+                <label asp-for="MoTa"></label>
+                <textarea asp-for="MoTa" rows="4"></textarea>
+                <span asp-validation-for="MoTa" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group form-group-checkbox admin-form-field-wide">
+                <label asp-for="TrangThai">Hiển thị bằng cấp trên hệ thống</label>
+                <input asp-for="TrangThai" />
+            </div>
+        </div>
+
+        <div class="admin-form-actions">
+            <a class="admin-secondary-button" href="@Url.Action("Index", "BangCap", new { area = "Admin" })">Hủy</a>
+            <button class="admin-primary-button" type="submit">Lưu bằng cấp</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
