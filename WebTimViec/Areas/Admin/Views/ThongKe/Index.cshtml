@@ -1,0 +1,87 @@
+@model WebTimViec.Models.Admin.ThongKeAdminViewModel
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Báo cáo thống kê";
+}
+
+<div class="admin-page-heading">
+    <span class="eyebrow">BÁO CÁO HỆ THỐNG</span>
+    <h1>Báo cáo thống kê</h1>
+    <p>Tổng hợp số liệu hiện tại của hệ thống WebTimViec.</p>
+</div>
+
+<div class="admin-stat-grid admin-stat-grid-five">
+    <div class="admin-stat-card">
+        <span class="admin-stat-icon blue">♙</span>
+        <div><strong>@Model.TongNguoiTimViec</strong><small>Người tìm việc</small></div>
+    </div>
+    <div class="admin-stat-card">
+        <span class="admin-stat-icon green">▣</span>
+        <div><strong>@Model.TongHoSo</strong><small>Hồ sơ</small></div>
+    </div>
+    <div class="admin-stat-card">
+        <span class="admin-stat-icon orange">⌂</span>
+        <div><strong>@Model.TongNhomNganh</strong><small>Nhóm ngành</small></div>
+    </div>
+    <div class="admin-stat-card">
+        <span class="admin-stat-icon purple">✦</span>
+        <div><strong>@Model.TongKyNang</strong><small>Kỹ năng</small></div>
+    </div>
+    <div class="admin-stat-card">
+        <span class="admin-stat-icon blue">✓</span>
+        <div><strong>@Model.TongChungChi</strong><small>Chứng chỉ</small></div>
+    </div>
+</div>
+
+<div class="admin-report-grid">
+    <section class="admin-panel">
+        <div class="admin-panel-heading">
+            <h2>Tình trạng tài khoản</h2>
+            <p>Phân loại người tìm việc theo trạng thái.</p>
+        </div>
+        <div class="admin-report-list">
+            <div><span>Đang hoạt động</span><strong>@Model.NguoiDangHoatDong</strong></div>
+            <div><span>Đã khóa</span><strong>@Model.NguoiDaKhoa</strong></div>
+            <div><span>Hồ sơ đang hiển thị</span><strong>@Model.HoSoDangHienThi</strong></div>
+        </div>
+    </section>
+
+    <section class="admin-panel">
+        <div class="admin-panel-heading">
+            <h2>Danh mục hệ thống</h2>
+            <p>Số lượng dữ liệu theo từng danh mục.</p>
+        </div>
+        <div class="admin-report-list">
+            <div><span>Ngành nghề</span><strong>@Model.TongNganhNghe</strong></div>
+            <div><span>Bằng cấp</span><strong>@Model.TongBangCap</strong></div>
+            <div><span>Chứng chỉ</span><strong>@Model.TongChungChi</strong></div>
+        </div>
+    </section>
+</div>
+
+<section class="admin-panel admin-table-panel">
+    <div class="admin-panel-heading">
+        <h2>Hồ sơ theo nhóm ngành</h2>
+        <p>Số hồ sơ được liên kết với từng nhóm ngành.</p>
+    </div>
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Nhóm ngành</th>
+                    <th>Số hồ sơ</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.HoSoTheoNhomNganh)
+                {
+                    <tr>
+                        <td class="admin-table-name">@item.TenNhomNganh</td>
+                        <td>@item.SoLuongHoSo</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

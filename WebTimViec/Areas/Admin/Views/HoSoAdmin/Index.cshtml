@@ -1,0 +1,93 @@
+@model WebTimViec.Models.Admin.NguoiTimViecAdminViewModel
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Người tìm việc";
+}
+
+<div class="admin-page-heading">
+    <span class="eyebrow">QUẢN LÝ TÀI KHOẢN</span>
+    <h1>Người tìm việc</h1>
+    <p>Theo dõi tài khoản và trạng thái hoạt động của người tìm việc.</p>
+</div>
+
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="admin-alert success">@message</div>
+}
+
+<section class="admin-panel admin-filter-panel">
+    <form action="@Url.Action("Index", "HoSoAdmin", new { area = "Admin" })" method="get" class="admin-filter-form">
+        <div class="admin-filter-field">
+            <label for="tuKhoa">Tìm kiếm</label>
+            <input id="tuKhoa" name="tuKhoa" value="@Model.TuKhoa" placeholder="Họ tên, username hoặc email" />
+        </div>
+
+        <div class="admin-filter-field">
+            <label for="trangThai">Trạng thái</label>
+            <select id="trangThai" name="trangThai">
+                <option value="">Tất cả</option>
+                <option value="true" selected="@(Model.TrangThai == true)">Đang hoạt động</option>
+                <option value="false" selected="@(Model.TrangThai == false)">Đã khóa</option>
+            </select>
+        </div>
+
+        <button class="admin-primary-button" type="submit">Lọc dữ liệu</button>
+        <a class="admin-secondary-button" href="@Url.Action("Index", "HoSoAdmin", new { area = "Admin" })">Xóa lọc</a>
+    </form>
+</section>
+
+<section class="admin-panel admin-table-panel">
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Người tìm việc</th>
+                    <th>Email</th>
+                    <th>Ngày đăng ký</th>
+                    <th>Đăng nhập gần nhất</th>
+                    <th>Hồ sơ</th>
+                    <th>Trạng thái</th>
+                    <th class="admin-table-actions">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.NguoiDung.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="admin-empty-cell">Không tìm thấy người tìm việc phù hợp.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var user in Model.NguoiDung)
+                    {
+                        <tr>
+                            <td>
+                                <strong class="admin-table-name">@user.HoTen</strong>
+                                <small class="admin-table-subtext">@@@user.TenDangNhap</small>
+                            </td>
+                            <td>@user.Email</td>
+                            <td>@user.NgayDangKy.ToString("dd/MM/yyyy")</td>
+                            <td>@(user.LanDangNhapCuoi?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa đăng nhập")</td>
+                            <td>@user.SoLuongHoSo</td>
+                            <td>
+                                <span class="admin-status @(user.TrangThai ? "active" : "inactive")">
+                                    @(user.TrangThai ? "Hoạt động" : "Đã khóa")
+                                </span>
+                            </td>
+                            <td class="admin-table-actions">
+                                <form action="@Url.Action("ToggleStatus", "HoSoAdmin", new { area = "Admin", id = user.MaNguoiDung, tuKhoa = Model.TuKhoa, trangThai = Model.TrangThai })" method="post" class="admin-inline-form">
+                                    @Html.AntiForgeryToken()
+                                    <button class="admin-action-button @(user.TrangThai ? "danger" : "")" type="submit">
+                                        @(user.TrangThai ? "Khóa" : "Mở khóa")
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
