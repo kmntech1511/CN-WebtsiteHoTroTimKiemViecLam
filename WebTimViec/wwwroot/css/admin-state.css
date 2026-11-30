@@ -1,0 +1,10 @@
+.admin-nav-item:first-of-type {
+    background: transparent;
+    color: var(--muted);
+}
+
+.admin-nav-item.active,
+.admin-nav-item.active:hover {
+    background: #eff6ff;
+    color: var(--primary);
+}

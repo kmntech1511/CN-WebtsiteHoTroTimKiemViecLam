@@ -1,0 +1,270 @@
+.admin-heading-row {
+    align-items: end;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.admin-primary-button,
+.admin-secondary-button {
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-block;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 16px;
+    text-decoration: none;
+}
+
+.admin-primary-button {
+    background: var(--primary);
+    color: #fff;
+}
+
+.admin-secondary-button {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.admin-alert {
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 22px 0;
+    padding: 12px 15px;
+}
+
+.admin-alert.success {
+    background: #ecfdf3;
+    color: #087443;
+}
+
+.admin-alert.error {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.admin-table-panel,
+.admin-form-panel {
+    margin-top: 28px;
+}
+
+.admin-table-panel {
+    padding: 0;
+}
+
+.admin-table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    border-collapse: collapse;
+    min-width: 760px;
+    width: 100%;
+}
+
+.admin-table th,
+.admin-table td {
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    padding: 16px 18px;
+    text-align: left;
+}
+
+.admin-table th {
+    background: #f8fbff;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-table-name {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.admin-table-actions {
+    white-space: nowrap;
+}
+
+.admin-status {
+    border-radius: 999px;
+    display: inline-block;
+    font-size: 11px;
+    padding: 5px 9px;
+}
+
+.admin-status.active {
+    background: #ecfdf3;
+    color: #087443;
+}
+
+.admin-status.inactive {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.admin-action-link,
+.admin-action-button {
+    background: none;
+    border: 0;
+    color: var(--primary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0;
+    text-decoration: none;
+}
+
+.admin-action-button {
+    color: var(--muted);
+    margin-left: 12px;
+}
+
+.admin-action-button.danger {
+    color: #dc2626;
+}
+
+.admin-inline-form {
+    display: inline;
+}
+
+.admin-form-panel {
+    max-width: 720px;
+}
+
+.admin-form-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr 180px;
+}
+
+.admin-form-field {
+    display: grid;
+    gap: 7px;
+}
+
+.admin-form-field-wide {
+    grid-column: 1 / -1;
+}
+
+.admin-form-field label {
+    color: var(--ink);
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-form-field label {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-form-field input,
+.admin-form-field textarea {
+    border: 1px solid #d7e0ec;
+    border-radius: 7px;
+    box-sizing: border-box;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    padding: 11px 12px;
+    width: 100%;
+}
+
+.admin-checkbox-field {
+    align-items: center;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    grid-column: 1 / -1;
+}
+
+.admin-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.form-validation,
+.field-validation-error {
+    color: #dc2626;
+    font-size: 12px;
+}
+
+.form-validation:empty,
+.field-validation-error:empty {
+    display: none;
+}
+
+.admin-nhomnganh-form .admin-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-nhomnganh-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.admin-nhomnganh-form .form-group label {
+    color: var(--ink);
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-nhomnganh-form .form-group input:not([type="checkbox"]),
+.admin-nhomnganh-form .form-group textarea {
+    border: 1px solid #d7e0ec;
+    border-radius: 7px;
+    box-sizing: border-box;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    padding: 11px 12px;
+    width: 100%;
+}
+
+.admin-nhomnganh-form .form-group-checkbox {
+    align-items: center;
+    flex-direction: row;
+    gap: 9px;
+}
+
+.admin-nhomnganh-form .form-group-checkbox label {
+    order: 2;
+}
+
+.admin-nhomnganh-form .form-group-checkbox input[type="checkbox"] {
+    appearance: auto;
+    accent-color: var(--primary);
+    flex: 0 0 18px;
+    height: 18px;
+    margin: 0;
+    width: 18px;
+}
+
+@media (max-width: 500px) {
+    .admin-heading-row {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-nhomnganh-form .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

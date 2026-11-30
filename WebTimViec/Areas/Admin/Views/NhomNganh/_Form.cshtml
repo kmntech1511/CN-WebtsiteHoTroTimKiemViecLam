@@ -1,0 +1,28 @@
+@model WebTimViec.Models.Admin.NhomNganhAdminViewModel
+
+<div asp-validation-summary="ModelOnly" class="form-validation"></div>
+
+<div class="admin-form-grid">
+    <div class="admin-form-field admin-form-field-wide">
+        <label asp-for="TenNhomNganh"></label>
+        <input asp-for="TenNhomNganh" />
+        <span asp-validation-for="TenNhomNganh" class="field-validation-error"></span>
+    </div>
+
+    <div class="admin-form-field">
+        <label asp-for="ThuTuHienThi"></label>
+        <input asp-for="ThuTuHienThi" type="number" min="0" />
+        <span asp-validation-for="ThuTuHienThi" class="field-validation-error"></span>
+    </div>
+
+    <div class="admin-form-field admin-form-field-wide">
+        <label asp-for="MoTa"></label>
+        <textarea asp-for="MoTa" rows="4"></textarea>
+        <span asp-validation-for="MoTa" class="field-validation-error"></span>
+    </div>
+
+    <label class="admin-checkbox-field">
+        <input asp-for="TrangThai" />
+        <span>Hiển thị nhóm ngành trên hệ thống</span>
+    </label>
+</div>
