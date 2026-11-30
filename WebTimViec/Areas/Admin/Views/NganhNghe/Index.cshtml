@@ -1,0 +1,69 @@
+@model IEnumerable<WebTimViec.Models.Entities.NganhNghe>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Ngành nghề";
+}
+
+<div class="admin-page-heading admin-heading-row">
+    <div>
+        <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+        <h1>Ngành nghề</h1>
+        <p>Quản lý các ngành nghề thuộc từng nhóm ngành.</p>
+    </div>
+    <a class="admin-primary-button" href="@Url.Action("Create", "NganhNghe", new { area = "Admin" })">+ Thêm ngành nghề</a>
+</div>
+
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="admin-alert success">@message</div>
+}
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="admin-alert error">@errorMessage</div>
+}
+
+<section class="admin-panel admin-table-panel">
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Tên ngành nghề</th>
+                    <th>Nhóm ngành</th>
+                    <th>Mô tả</th>
+                    <th>Hồ sơ sử dụng</th>
+                    <th>Trạng thái</th>
+                    <th class="admin-table-actions">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var industry in Model)
+                {
+                    <tr>
+                        <td class="admin-table-name">@industry.TenNganh</td>
+                        <td>@industry.MaNhomNganhNavigation.TenNhomNganh</td>
+                        <td>@(string.IsNullOrWhiteSpace(industry.MoTa) ? "Chưa có mô tả" : industry.MoTa)</td>
+                        <td>@industry.MaHoSos.Count</td>
+                        <td>
+                            <span class="admin-status @(industry.TrangThai ? "active" : "inactive")">
+                                @(industry.TrangThai ? "Đang hoạt động" : "Đang ẩn")
+                            </span>
+                        </td>
+                        <td class="admin-table-actions">
+                            <a class="admin-action-link" href="@Url.Action("Edit", "NganhNghe", new { area = "Admin", id = industry.MaNganh })">Sửa</a>
+                            <form action="@Url.Action("ToggleStatus", "NganhNghe", new { area = "Admin", id = industry.MaNganh })" method="post" class="admin-inline-form">
+                                @Html.AntiForgeryToken()
+                                <button class="admin-action-button" type="submit">@(industry.TrangThai ? "Ẩn" : "Hiện")</button>
+                            </form>
+                            <form action="@Url.Action("Delete", "NganhNghe", new { area = "Admin", id = industry.MaNganh })" method="post" class="admin-inline-form" onsubmit="return confirm('Bạn có chắc muốn xóa ngành nghề này không?');">
+                                @Html.AntiForgeryToken()
+                                <button class="admin-action-button danger" type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

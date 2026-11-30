@@ -224,7 +224,8 @@
 }
 
 .admin-nhomnganh-form .form-group input:not([type="checkbox"]),
-.admin-nhomnganh-form .form-group textarea {
+.admin-nhomnganh-form .form-group textarea,
+.admin-nhomnganh-form .form-group select {
     border: 1px solid #d7e0ec;
     border-radius: 7px;
     box-sizing: border-box;
