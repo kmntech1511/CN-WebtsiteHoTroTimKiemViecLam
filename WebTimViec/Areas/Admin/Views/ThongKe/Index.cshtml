@@ -57,30 +57,30 @@
                 <tbody>
                     @foreach (var item in Model.NguoiTimViecTheoThang)
                     {
-                        <tr><td class="admin-table-name">Tháng @item.Thang/@item.Nam</td><td>@item.SoLuong</td></tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </section>
+                    <tr><td class="admin-table-name">Tháng @item.Thang/@item.Nam</td><td>@item.SoLuong</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
 
-    <section class="admin-panel">
-        <div class="admin-panel-heading">
-            <h2>Người tìm việc theo năm</h2>
-            <p>Số tài khoản người tìm việc đăng ký trong từng năm.</p>
-        </div>
-        <div class="admin-table-wrapper">
-            <table class="admin-table">
-                <thead><tr><th>Năm</th><th>Số người đăng ký</th></tr></thead>
-                <tbody>
-                    @foreach (var item in Model.NguoiTimViecTheoNam)
-                    {
-                        <tr><td class="admin-table-name">@item.Nam</td><td>@item.SoLuong</td></tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </section>
+<section class="admin-panel">
+    <div class="admin-panel-heading">
+        <h2>Người tìm việc theo năm</h2>
+        <p>Số tài khoản người tìm việc đăng ký trong từng năm.</p>
+    </div>
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead><tr><th>Năm</th><th>Số người đăng ký</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model.NguoiTimViecTheoNam)
+                {
+                <tr><td class="admin-table-name">@item.Nam</td><td>@item.SoLuong</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+</section>
 </div>
 
 <section class="admin-panel admin-table-panel">
@@ -94,9 +94,9 @@
             <tbody>
                 @foreach (var item in Model.HoSoTheoNhomNganh)
                 {
-                    <tr><td class="admin-table-name">@item.TenNhomNganh</td><td>@item.SoLuongHoSo</td></tr>
-                }
-            </tbody>
-        </table>
-    </div>
+                <tr><td class="admin-table-name">@item.TenNhomNganh</td><td>@item.SoLuongHoSo</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
 </section>

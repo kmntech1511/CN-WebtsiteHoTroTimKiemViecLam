@@ -13,7 +13,7 @@
 
 @if (TempData["SuccessMessage"] is string message)
 {
-    <div class="admin-alert success">@message</div>
+<div class="admin-alert success">@message</div>
 }
 
 <section class="admin-panel admin-filter-panel">
@@ -54,40 +54,40 @@
             <tbody>
                 @if (Model.NguoiDung.Count == 0)
                 {
-                    <tr>
-                        <td colspan="7" class="admin-empty-cell">Không tìm thấy người tìm việc phù hợp.</td>
-                    </tr>
-                }
-                else
-                {
-                    @foreach (var user in Model.NguoiDung)
-                    {
-                        <tr>
-                            <td>
-                                <strong class="admin-table-name">@user.HoTen</strong>
-                                <small class="admin-table-subtext">@@@user.TenDangNhap</small>
-                            </td>
-                            <td>@user.Email</td>
-                            <td>@user.NgayDangKy.ToString("dd/MM/yyyy")</td>
-                            <td>@(user.LanDangNhapCuoi?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa đăng nhập")</td>
-                            <td>@user.SoLuongHoSo</td>
-                            <td>
-                                <span class="admin-status @(user.TrangThai ? "active" : "inactive")">
-                                    @(user.TrangThai ? "Hoạt động" : "Đã khóa")
-                                </span>
-                            </td>
-                            <td class="admin-table-actions">
-                                <form action="@Url.Action("ToggleStatus", "HoSoAdmin", new { area = "Admin", id = user.MaNguoiDung, tuKhoa = Model.TuKhoa, trangThai = Model.TrangThai })" method="post" class="admin-inline-form">
-                                    @Html.AntiForgeryToken()
-                                    <button class="admin-action-button @(user.TrangThai ? "danger" : "")" type="submit">
-                                        @(user.TrangThai ? "Khóa" : "Mở khóa")
-                                    </button>
-                                </form>
-                            </td>
-                        </tr>
-                    }
-                }
-            </tbody>
-        </table>
-    </div>
+                <tr>
+                    <td colspan="7" class="admin-empty-cell">Không tìm thấy người tìm việc phù hợp.</td>
+                </tr>
+            }
+            else
+            {
+            @foreach (var user in Model.NguoiDung)
+            {
+            <tr>
+                <td>
+                    <strong class="admin-table-name">@user.HoTen</strong>
+                    <small class="admin-table-subtext">@@@user.TenDangNhap</small>
+                </td>
+                <td>@user.Email</td>
+                <td>@user.NgayDangKy.ToString("dd/MM/yyyy")</td>
+                <td>@(user.LanDangNhapCuoi?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa đăng nhập")</td>
+                <td>@user.SoLuongHoSo</td>
+                <td>
+                    <span class="admin-status @(user.TrangThai ? "active" : "inactive")">
+                        @(user.TrangThai ? "Hoạt động" : "Đã khóa")
+                    </span>
+                </td>
+                <td class="admin-table-actions">
+                    <form action="@Url.Action("ToggleStatus", "HoSoAdmin", new { area = "Admin", id = user.MaNguoiDung, tuKhoa = Model.TuKhoa, trangThai = Model.TrangThai })" method="post" class="admin-inline-form">
+                        @Html.AntiForgeryToken()
+                        <button class="admin-action-button @(user.TrangThai ? "danger" : "")" type="submit">
+                            @(user.TrangThai ? "Khóa" : "Mở khóa")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    }
+</tbody>
+</table>
+</div>
 </section>

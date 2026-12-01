@@ -23,49 +23,49 @@
                 <select asp-for="MaNhomNganh">
                     @foreach (var group in ViewBag.NhomNganhs)
                     {
-                        <option value="@group.MaNhomNganh">@group.TenNhomNganh</option>
-                    }
-                </select>
-                <span asp-validation-for="MaNhomNganh" class="field-validation-error"></span>
-            </div>
-
-            <div class="form-group admin-form-field-wide">
-                <label asp-for="TenNganh"></label>
-                <input asp-for="TenNganh" />
-                <span asp-validation-for="TenNganh" class="field-validation-error"></span>
-            </div>
-
-            <div class="form-group admin-form-field-wide">
-                <label asp-for="MoTa"></label>
-                <textarea asp-for="MoTa" rows="4"></textarea>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="HinhAnhSmall"></label>
-                <input asp-for="HinhAnhSmall" />
-            </div>
-
-            <div class="form-group">
-                <label asp-for="HinhAnhMedium"></label>
-                <input asp-for="HinhAnhMedium" />
-            </div>
-
-            <div class="form-group admin-form-field-wide">
-                <label asp-for="HinhAnhLarge"></label>
-                <input asp-for="HinhAnhLarge" />
-            </div>
-
-            <div class="form-group form-group-checkbox admin-form-field-wide">
-                <label asp-for="TrangThai">Hiển thị ngành nghề trên hệ thống</label>
-                <input asp-for="TrangThai" />
-            </div>
+                    <option value="@group.MaNhomNganh">@group.TenNhomNganh</option>
+                }
+            </select>
+            <span asp-validation-for="MaNhomNganh" class="field-validation-error"></span>
         </div>
 
-        <div class="admin-form-actions">
-            <a class="admin-secondary-button" href="@Url.Action("Index", "NganhNghe", new { area = "Admin" })">Hủy</a>
-            <button class="admin-primary-button" type="submit">Lưu thay đổi</button>
+        <div class="form-group admin-form-field-wide">
+            <label asp-for="TenNganh"></label>
+            <input asp-for="TenNganh" />
+            <span asp-validation-for="TenNganh" class="field-validation-error"></span>
         </div>
-    </form>
+
+        <div class="form-group admin-form-field-wide">
+            <label asp-for="MoTa"></label>
+            <textarea asp-for="MoTa" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="HinhAnhSmall"></label>
+            <input asp-for="HinhAnhSmall" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="HinhAnhMedium"></label>
+            <input asp-for="HinhAnhMedium" />
+        </div>
+
+        <div class="form-group admin-form-field-wide">
+            <label asp-for="HinhAnhLarge"></label>
+            <input asp-for="HinhAnhLarge" />
+        </div>
+
+        <div class="form-group form-group-checkbox admin-form-field-wide">
+            <label asp-for="TrangThai">Hiển thị ngành nghề trên hệ thống</label>
+            <input asp-for="TrangThai" />
+        </div>
+    </div>
+
+    <div class="admin-form-actions">
+        <a class="admin-secondary-button" href="@Url.Action("Index", "NganhNghe", new { area = "Admin" })">Hủy</a>
+        <button class="admin-primary-button" type="submit">Lưu thay đổi</button>
+    </div>
+</form>
 </section>
 
 @section Scripts {

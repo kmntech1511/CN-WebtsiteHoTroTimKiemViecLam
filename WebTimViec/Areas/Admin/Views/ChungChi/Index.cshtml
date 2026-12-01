@@ -1,27 +1,27 @@
 @model IEnumerable<WebTimViec.Models.Entities.ChungChi>
 
-@{
-    Layout = "_AdminLayout";
-    ViewData["Title"] = "Chứng chỉ";
-}
+    @{
+        Layout = "_AdminLayout";
+        ViewData["Title"] = "Chứng chỉ";
+    }
 
-<div class="admin-page-heading admin-heading-row">
-    <div>
-        <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
-        <h1>Chứng chỉ</h1>
-        <p>Quản lý danh mục chứng chỉ được sử dụng trong hồ sơ.</p>
+    <div class="admin-page-heading admin-heading-row">
+        <div>
+            <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+            <h1>Chứng chỉ</h1>
+            <p>Quản lý danh mục chứng chỉ được sử dụng trong hồ sơ.</p>
+        </div>
+        <a class="admin-primary-button" href="@Url.Action("Create", "ChungChi", new { area = "Admin" })">+ Thêm chứng chỉ</a>
     </div>
-    <a class="admin-primary-button" href="@Url.Action("Create", "ChungChi", new { area = "Admin" })">+ Thêm chứng chỉ</a>
-</div>
 
-@if (TempData["SuccessMessage"] is string message)
-{
+    @if (TempData["SuccessMessage"] is string message)
+    {
     <div class="admin-alert success">@message</div>
 }
 
 @if (TempData["ErrorMessage"] is string errorMessage)
 {
-    <div class="admin-alert error">@errorMessage</div>
+<div class="admin-alert error">@errorMessage</div>
 }
 
 <section class="admin-panel admin-table-panel">
@@ -40,30 +40,30 @@
             <tbody>
                 @foreach (var certificate in Model)
                 {
-                    <tr>
-                        <td class="admin-table-name">@certificate.TenChungChi</td>
-                        <td>@(string.IsNullOrWhiteSpace(certificate.LoaiChungChi) ? "Chưa phân loại" : certificate.LoaiChungChi)</td>
-                        <td>@(string.IsNullOrWhiteSpace(certificate.MoTa) ? "Chưa có mô tả" : certificate.MoTa)</td>
-                        <td>@certificate.DatChungChis.Count</td>
-                        <td>
-                            <span class="admin-status @(certificate.TrangThai ? "active" : "inactive")">
-                                @(certificate.TrangThai ? "Đang hoạt động" : "Đang ẩn")
-                            </span>
-                        </td>
-                        <td class="admin-table-actions">
-                            <a class="admin-action-link" href="@Url.Action("Edit", "ChungChi", new { area = "Admin", id = certificate.MaChungChi })">Sửa</a>
-                            <form action="@Url.Action("ToggleStatus", "ChungChi", new { area = "Admin", id = certificate.MaChungChi })" method="post" class="admin-inline-form">
-                                @Html.AntiForgeryToken()
-                                <button class="admin-action-button" type="submit">@(certificate.TrangThai ? "Ẩn" : "Hiện")</button>
-                            </form>
-                            <form action="@Url.Action("Delete", "ChungChi", new { area = "Admin", id = certificate.MaChungChi })" method="post" class="admin-inline-form" onsubmit="return confirm('Bạn có chắc muốn xóa chứng chỉ này không?');">
-                                @Html.AntiForgeryToken()
-                                <button class="admin-action-button danger" type="submit">Xóa</button>
-                            </form>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+                <tr>
+                    <td class="admin-table-name">@certificate.TenChungChi</td>
+                    <td>@(string.IsNullOrWhiteSpace(certificate.LoaiChungChi) ? "Chưa phân loại" : certificate.LoaiChungChi)</td>
+                    <td>@(string.IsNullOrWhiteSpace(certificate.MoTa) ? "Chưa có mô tả" : certificate.MoTa)</td>
+                    <td>@certificate.DatChungChis.Count</td>
+                    <td>
+                        <span class="admin-status @(certificate.TrangThai ? "active" : "inactive")">
+                            @(certificate.TrangThai ? "Đang hoạt động" : "Đang ẩn")
+                        </span>
+                    </td>
+                    <td class="admin-table-actions">
+                        <a class="admin-action-link" href="@Url.Action("Edit", "ChungChi", new { area = "Admin", id = certificate.MaChungChi })">Sửa</a>
+                        <form action="@Url.Action("ToggleStatus", "ChungChi", new { area = "Admin", id = certificate.MaChungChi })" method="post" class="admin-inline-form">
+                            @Html.AntiForgeryToken()
+                            <button class="admin-action-button" type="submit">@(certificate.TrangThai ? "Ẩn" : "Hiện")</button>
+                        </form>
+                        <form action="@Url.Action("Delete", "ChungChi", new { area = "Admin", id = certificate.MaChungChi })" method="post" class="admin-inline-form" onsubmit="return confirm('Bạn có chắc muốn xóa chứng chỉ này không?');">
+                            @Html.AntiForgeryToken()
+                            <button class="admin-action-button danger" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
 </section>

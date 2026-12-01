@@ -1,27 +1,27 @@
 @model IEnumerable<WebTimViec.Models.Entities.KyNang>
 
-@{
-    Layout = "_AdminLayout";
-    ViewData["Title"] = "Kỹ năng";
-}
+    @{
+        Layout = "_AdminLayout";
+        ViewData["Title"] = "Kỹ năng";
+    }
 
-<div class="admin-page-heading admin-heading-row">
-    <div>
-        <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
-        <h1>Kỹ năng</h1>
-        <p>Quản lý danh mục kỹ năng được sử dụng trong hồ sơ.</p>
+    <div class="admin-page-heading admin-heading-row">
+        <div>
+            <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+            <h1>Kỹ năng</h1>
+            <p>Quản lý danh mục kỹ năng được sử dụng trong hồ sơ.</p>
+        </div>
+        <a class="admin-primary-button" href="@Url.Action("Create", "KyNang", new { area = "Admin" })">+ Thêm kỹ năng</a>
     </div>
-    <a class="admin-primary-button" href="@Url.Action("Create", "KyNang", new { area = "Admin" })">+ Thêm kỹ năng</a>
-</div>
 
-@if (TempData["SuccessMessage"] is string message)
-{
+    @if (TempData["SuccessMessage"] is string message)
+    {
     <div class="admin-alert success">@message</div>
 }
 
 @if (TempData["ErrorMessage"] is string errorMessage)
 {
-    <div class="admin-alert error">@errorMessage</div>
+<div class="admin-alert error">@errorMessage</div>
 }
 
 <section class="admin-panel admin-table-panel">
@@ -40,30 +40,30 @@
             <tbody>
                 @foreach (var skill in Model)
                 {
-                    <tr>
-                        <td class="admin-table-name">@skill.TenKyNang</td>
-                        <td>@(string.IsNullOrWhiteSpace(skill.LoaiKyNang) ? "Chưa phân loại" : skill.LoaiKyNang)</td>
-                        <td>@(string.IsNullOrWhiteSpace(skill.MoTa) ? "Chưa có mô tả" : skill.MoTa)</td>
-                        <td>@skill.CoKyNangs.Count</td>
-                        <td>
-                            <span class="admin-status @(skill.TrangThai ? "active" : "inactive")">
-                                @(skill.TrangThai ? "Đang hoạt động" : "Đang ẩn")
-                            </span>
-                        </td>
-                        <td class="admin-table-actions">
-                            <a class="admin-action-link" href="@Url.Action("Edit", "KyNang", new { area = "Admin", id = skill.MaKyNang })">Sửa</a>
-                            <form action="@Url.Action("ToggleStatus", "KyNang", new { area = "Admin", id = skill.MaKyNang })" method="post" class="admin-inline-form">
-                                @Html.AntiForgeryToken()
-                                <button class="admin-action-button" type="submit">@(skill.TrangThai ? "Ẩn" : "Hiện")</button>
-                            </form>
-                            <form action="@Url.Action("Delete", "KyNang", new { area = "Admin", id = skill.MaKyNang })" method="post" class="admin-inline-form" onsubmit="return confirm('Bạn có chắc muốn xóa kỹ năng này không?');">
-                                @Html.AntiForgeryToken()
-                                <button class="admin-action-button danger" type="submit">Xóa</button>
-                            </form>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+                <tr>
+                    <td class="admin-table-name">@skill.TenKyNang</td>
+                    <td>@(string.IsNullOrWhiteSpace(skill.LoaiKyNang) ? "Chưa phân loại" : skill.LoaiKyNang)</td>
+                    <td>@(string.IsNullOrWhiteSpace(skill.MoTa) ? "Chưa có mô tả" : skill.MoTa)</td>
+                    <td>@skill.CoKyNangs.Count</td>
+                    <td>
+                        <span class="admin-status @(skill.TrangThai ? "active" : "inactive")">
+                            @(skill.TrangThai ? "Đang hoạt động" : "Đang ẩn")
+                        </span>
+                    </td>
+                    <td class="admin-table-actions">
+                        <a class="admin-action-link" href="@Url.Action("Edit", "KyNang", new { area = "Admin", id = skill.MaKyNang })">Sửa</a>
+                        <form action="@Url.Action("ToggleStatus", "KyNang", new { area = "Admin", id = skill.MaKyNang })" method="post" class="admin-inline-form">
+                            @Html.AntiForgeryToken()
+                            <button class="admin-action-button" type="submit">@(skill.TrangThai ? "Ẩn" : "Hiện")</button>
+                        </form>
+                        <form action="@Url.Action("Delete", "KyNang", new { area = "Admin", id = skill.MaKyNang })" method="post" class="admin-inline-form" onsubmit="return confirm('Bạn có chắc muốn xóa kỹ năng này không?');">
+                            @Html.AntiForgeryToken()
+                            <button class="admin-action-button danger" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
 </section>

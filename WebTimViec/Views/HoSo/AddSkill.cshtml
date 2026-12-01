@@ -19,7 +19,7 @@
                 <select asp-for="MaKyNang">
                     <option value="">-- Chọn kỹ năng --</option>
                     @foreach (var skill in (IEnumerable<WebTimViec.Models.Entities.KyNang>)ViewBag.Skills)
-                    {
+                        {
                         <option value="@skill.MaKyNang">@skill.TenKyNang@(string.IsNullOrWhiteSpace(skill.LoaiKyNang) ? "" : $" - {skill.LoaiKyNang}")</option>
                     }
                 </select>

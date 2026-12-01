@@ -1,27 +1,27 @@
 @model IEnumerable<WebTimViec.Models.Entities.NhomNganh>
 
-@{
-    Layout = "_AdminLayout";
-    ViewData["Title"] = "Nhóm ngành";
-}
+    @{
+        Layout = "_AdminLayout";
+        ViewData["Title"] = "Nhóm ngành";
+    }
 
-<div class="admin-page-heading admin-heading-row">
-    <div>
-        <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
-        <h1>Nhóm ngành</h1>
-        <p>Quản lý các nhóm ngành được sử dụng khi tạo hồ sơ.</p>
+    <div class="admin-page-heading admin-heading-row">
+        <div>
+            <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+            <h1>Nhóm ngành</h1>
+            <p>Quản lý các nhóm ngành được sử dụng khi tạo hồ sơ.</p>
+        </div>
+        <a class="admin-primary-button" href="@Url.Action("Create", "NhomNganh", new { area = "Admin" })">+ Thêm nhóm ngành</a>
     </div>
-    <a class="admin-primary-button" href="@Url.Action("Create", "NhomNganh", new { area = "Admin" })">+ Thêm nhóm ngành</a>
-</div>
 
-@if (TempData["SuccessMessage"] is string message)
-{
+    @if (TempData["SuccessMessage"] is string message)
+    {
     <div class="admin-alert success">@message</div>
 }
 
 @if (TempData["ErrorMessage"] is string errorMessage)
 {
-    <div class="admin-alert error">@errorMessage</div>
+<div class="admin-alert error">@errorMessage</div>
 }
 
 <section class="admin-panel admin-table-panel">
@@ -40,32 +40,32 @@
             <tbody>
                 @foreach (var group in Model)
                 {
-                    <tr>
-                        <td>@group.ThuTuHienThi</td>
-                        <td class="admin-table-name">@group.TenNhomNganh</td>
-                        <td>@(string.IsNullOrWhiteSpace(group.MoTa) ? "Chưa có mô tả" : group.MoTa)</td>
-                        <td>@group.NganhNghes.Count</td>
-                        <td>
-                            <span class="admin-status @(group.TrangThai ? "active" : "inactive")">
-                                @(group.TrangThai ? "Đang hoạt động" : "Đang ẩn")
-                            </span>
-                        </td>
-                        <td class="admin-table-actions">
-                            <a class="admin-action-link" href="@Url.Action("Edit", "NhomNganh", new { area = "Admin", id = group.MaNhomNganh })">Sửa</a>
-                            <form action="@Url.Action("ToggleStatus", "NhomNganh", new { area = "Admin", id = group.MaNhomNganh })" method="post" class="admin-inline-form">
-                                @Html.AntiForgeryToken()
-                                <button class="admin-action-button" type="submit">
-                                    @(group.TrangThai ? "Ẩn" : "Hiện")
-                                </button>
-                            </form>
-                            <form action="@Url.Action("Delete", "NhomNganh", new { area = "Admin", id = group.MaNhomNganh })" method="post" class="admin-inline-form" onsubmit="return confirm('Bạn có chắc muốn xóa nhóm ngành này không?');">
-                                @Html.AntiForgeryToken()
-                                <button class="admin-action-button danger" type="submit">Xóa</button>
-                            </form>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+                <tr>
+                    <td>@group.ThuTuHienThi</td>
+                    <td class="admin-table-name">@group.TenNhomNganh</td>
+                    <td>@(string.IsNullOrWhiteSpace(group.MoTa) ? "Chưa có mô tả" : group.MoTa)</td>
+                    <td>@group.NganhNghes.Count</td>
+                    <td>
+                        <span class="admin-status @(group.TrangThai ? "active" : "inactive")">
+                            @(group.TrangThai ? "Đang hoạt động" : "Đang ẩn")
+                        </span>
+                    </td>
+                    <td class="admin-table-actions">
+                        <a class="admin-action-link" href="@Url.Action("Edit", "NhomNganh", new { area = "Admin", id = group.MaNhomNganh })">Sửa</a>
+                        <form action="@Url.Action("ToggleStatus", "NhomNganh", new { area = "Admin", id = group.MaNhomNganh })" method="post" class="admin-inline-form">
+                            @Html.AntiForgeryToken()
+                            <button class="admin-action-button" type="submit">
+                                @(group.TrangThai ? "Ẩn" : "Hiện")
+                            </button>
+                        </form>
+                        <form action="@Url.Action("Delete", "NhomNganh", new { area = "Admin", id = group.MaNhomNganh })" method="post" class="admin-inline-form" onsubmit="return confirm('Bạn có chắc muốn xóa nhóm ngành này không?');">
+                            @Html.AntiForgeryToken()
+                            <button class="admin-action-button danger" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
 </section>

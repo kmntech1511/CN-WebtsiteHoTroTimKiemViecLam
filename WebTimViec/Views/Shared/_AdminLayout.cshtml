@@ -1,74 +1,74 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Quản trị WebTimViec</title>
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/admin-crud.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/admin-state.css" asp-append-version="true" />
-</head>
-<body>
-    <header class="admin-header">
-        <div class="container admin-nav">
-            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
-                <span class="brand-mark">W</span>
-                WebTimViec
-                <small>ADMIN</small>
-            </a>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>@ViewData["Title"] - Quản trị WebTimViec</title>
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/admin-crud.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/admin-state.css" asp-append-version="true" />
+    </head>
+    <body>
+        <header class="admin-header">
+            <div class="container admin-nav">
+                <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">W</span>
+                    WebTimViec
+                    <small>ADMIN</small>
+                </a>
 
-            <a class="admin-home-link" asp-area="" asp-controller="Home" asp-action="Index">
-                ← Về website
-            </a>
+                <a class="admin-home-link" asp-area="" asp-controller="Home" asp-action="Index">
+                    ← Về website
+                </a>
 
-            <div class="admin-user">
-                <span class="profile-avatar">@(User.Identity?.Name?.FirstOrDefault() ?? 'A')</span>
-                @User.Identity?.Name
+                <div class="admin-user">
+                    <span class="profile-avatar">@(User.Identity?.Name?.FirstOrDefault() ?? 'A')</span>
+                    @User.Identity?.Name
+                </div>
             </div>
+        </header>
+
+        <div class="admin-shell container">
+            <aside class="admin-sidebar">
+                <span class="admin-label">QUẢN LÝ HỆ THỐNG</span>
+
+                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    Tổng quan
+                </a>
+                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "NhomNganh" ? "active" : "")" asp-area="Admin" asp-controller="NhomNganh" asp-action="Index">
+                    Nhóm ngành
+                </a>
+                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "NganhNghe" ? "active" : "")" asp-area="Admin" asp-controller="NganhNghe" asp-action="Index">
+                    Ngành nghề
+                </a>
+                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "KyNang" ? "active" : "")" asp-area="Admin" asp-controller="KyNang" asp-action="Index">
+                    Kỹ năng
+                </a>
+                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "BangCap" ? "active" : "")" asp-area="Admin" asp-controller="BangCap" asp-action="Index">
+                    Bằng cấp
+                </a>
+                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "ChungChi" ? "active" : "")" asp-area="Admin" asp-controller="ChungChi" asp-action="Index">
+                    Chứng chỉ
+                </a>
+
+                <span class="admin-label">BÁO CÁO</span>
+                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "ThongKe" ? "active" : "")" asp-area="Admin" asp-controller="ThongKe" asp-action="Index">
+                    Báo cáo thống kê
+                </a>
+
+                <span class="admin-label">QUẢN LÝ TÀI KHOẢN</span>
+                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "HoSoAdmin" ? "active" : "")" asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index">
+                    Người tìm việc
+                </a>
+            </aside>
+
+            <main class="admin-content">
+                @RenderBody()
+            </main>
         </div>
-    </header>
 
-    <div class="admin-shell container">
-        <aside class="admin-sidebar">
-            <span class="admin-label">QUẢN LÝ HỆ THỐNG</span>
-
-            <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
-                Tổng quan
-            </a>
-            <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "NhomNganh" ? "active" : "")" asp-area="Admin" asp-controller="NhomNganh" asp-action="Index">
-                Nhóm ngành
-            </a>
-            <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "NganhNghe" ? "active" : "")" asp-area="Admin" asp-controller="NganhNghe" asp-action="Index">
-                Ngành nghề
-            </a>
-            <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "KyNang" ? "active" : "")" asp-area="Admin" asp-controller="KyNang" asp-action="Index">
-                Kỹ năng
-            </a>
-            <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "BangCap" ? "active" : "")" asp-area="Admin" asp-controller="BangCap" asp-action="Index">
-                Bằng cấp
-            </a>
-            <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "ChungChi" ? "active" : "")" asp-area="Admin" asp-controller="ChungChi" asp-action="Index">
-                Chứng chỉ
-            </a>
-
-            <span class="admin-label">BÁO CÁO</span>
-            <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "ThongKe" ? "active" : "")" asp-area="Admin" asp-controller="ThongKe" asp-action="Index">
-                Báo cáo thống kê
-            </a>
-
-            <span class="admin-label">QUẢN LÝ TÀI KHOẢN</span>
-            <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "HoSoAdmin" ? "active" : "")" asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index">
-                Người tìm việc
-            </a>
-        </aside>
-
-        <main class="admin-content">
-            @RenderBody()
-        </main>
-    </div>
-
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
-</body>
+        <script src="~/js/site.js" asp-append-version="true"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
 </html>
