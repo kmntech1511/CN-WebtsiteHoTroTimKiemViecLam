@@ -31,6 +31,28 @@ public class ThongKeController(AppDbContext context) : Controller
             .ThenBy(x => x.TenNhomNganh)
             .ToListAsync();
 
+        var registrationsByYear = await jobSeekerQuery
+            .GroupBy(x => x.NgayDangKy.Year)
+            .Select(group => new ThongKeNguoiTimViecTheoNamViewModel
+            {
+                Nam = group.Key,
+                SoLuong = group.Count()
+            })
+            .OrderByDescending(x => x.Nam)
+            .ToListAsync();
+
+        var registrationsByMonth = await jobSeekerQuery
+            .GroupBy(x => new { Nam = x.NgayDangKy.Year, Thang = x.NgayDangKy.Month })
+            .Select(group => new ThongKeNguoiTimViecTheoThangViewModel
+            {
+                Nam = group.Key.Nam,
+                Thang = group.Key.Thang,
+                SoLuong = group.Count()
+            })
+            .OrderByDescending(x => x.Nam)
+            .ThenByDescending(x => x.Thang)
+            .ToListAsync();
+
         var model = new ThongKeAdminViewModel
         {
             TongNguoiTimViec = await jobSeekerQuery.CountAsync(),
@@ -43,7 +65,9 @@ public class ThongKeController(AppDbContext context) : Controller
             TongKyNang = await context.KyNangs.CountAsync(),
             TongBangCap = await context.BangCaps.CountAsync(),
             TongChungChi = await context.ChungChis.CountAsync(),
-            HoSoTheoNhomNganh = groupStatistics
+            HoSoTheoNhomNganh = groupStatistics,
+            NguoiTimViecTheoNam = registrationsByYear,
+            NguoiTimViecTheoThang = registrationsByMonth
         };
 
         return View(model);

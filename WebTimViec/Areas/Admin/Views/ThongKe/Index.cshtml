@@ -12,26 +12,11 @@
 </div>
 
 <div class="admin-stat-grid admin-stat-grid-five">
-    <div class="admin-stat-card">
-        <span class="admin-stat-icon blue">♙</span>
-        <div><strong>@Model.TongNguoiTimViec</strong><small>Người tìm việc</small></div>
-    </div>
-    <div class="admin-stat-card">
-        <span class="admin-stat-icon green">▣</span>
-        <div><strong>@Model.TongHoSo</strong><small>Hồ sơ</small></div>
-    </div>
-    <div class="admin-stat-card">
-        <span class="admin-stat-icon orange">⌂</span>
-        <div><strong>@Model.TongNhomNganh</strong><small>Nhóm ngành</small></div>
-    </div>
-    <div class="admin-stat-card">
-        <span class="admin-stat-icon purple">✦</span>
-        <div><strong>@Model.TongKyNang</strong><small>Kỹ năng</small></div>
-    </div>
-    <div class="admin-stat-card">
-        <span class="admin-stat-icon blue">✓</span>
-        <div><strong>@Model.TongChungChi</strong><small>Chứng chỉ</small></div>
-    </div>
+    <div class="admin-stat-card"><div><strong>@Model.TongNguoiTimViec</strong><small>Người tìm việc</small></div></div>
+    <div class="admin-stat-card"><div><strong>@Model.TongHoSo</strong><small>Hồ sơ</small></div></div>
+    <div class="admin-stat-card"><div><strong>@Model.TongNhomNganh</strong><small>Nhóm ngành</small></div></div>
+    <div class="admin-stat-card"><div><strong>@Model.TongKyNang</strong><small>Kỹ năng</small></div></div>
+    <div class="admin-stat-card"><div><strong>@Model.TongChungChi</strong><small>Chứng chỉ</small></div></div>
 </div>
 
 <div class="admin-report-grid">
@@ -60,6 +45,44 @@
     </section>
 </div>
 
+<div class="admin-report-grid admin-registration-grid">
+    <section class="admin-panel">
+        <div class="admin-panel-heading">
+            <h2>Người tìm việc theo tháng</h2>
+            <p>Chi tiết số tài khoản đăng ký theo tháng.</p>
+        </div>
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead><tr><th>Thời gian</th><th>Số người đăng ký</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model.NguoiTimViecTheoThang)
+                    {
+                        <tr><td class="admin-table-name">Tháng @item.Thang/@item.Nam</td><td>@item.SoLuong</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="admin-panel">
+        <div class="admin-panel-heading">
+            <h2>Người tìm việc theo năm</h2>
+            <p>Số tài khoản người tìm việc đăng ký trong từng năm.</p>
+        </div>
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead><tr><th>Năm</th><th>Số người đăng ký</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model.NguoiTimViecTheoNam)
+                    {
+                        <tr><td class="admin-table-name">@item.Nam</td><td>@item.SoLuong</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
 <section class="admin-panel admin-table-panel">
     <div class="admin-panel-heading">
         <h2>Hồ sơ theo nhóm ngành</h2>
@@ -67,19 +90,11 @@
     </div>
     <div class="admin-table-wrapper">
         <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>Nhóm ngành</th>
-                    <th>Số hồ sơ</th>
-                </tr>
-            </thead>
+            <thead><tr><th>Nhóm ngành</th><th>Số hồ sơ</th></tr></thead>
             <tbody>
                 @foreach (var item in Model.HoSoTheoNhomNganh)
                 {
-                    <tr>
-                        <td class="admin-table-name">@item.TenNhomNganh</td>
-                        <td>@item.SoLuongHoSo</td>
-                    </tr>
+                    <tr><td class="admin-table-name">@item.TenNhomNganh</td><td>@item.SoLuongHoSo</td></tr>
                 }
             </tbody>
         </table>

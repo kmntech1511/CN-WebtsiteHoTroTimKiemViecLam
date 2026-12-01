@@ -146,6 +146,18 @@
     margin-bottom: 28px;
 }
 
+.admin-registration-grid {
+    grid-template-columns: 1fr;
+}
+
+.admin-registration-grid section:first-child {
+    order: 2;
+}
+
+.admin-registration-grid section:last-child {
+    order: 1;
+}
+
 .admin-report-list {
     display: grid;
     gap: 12px;
