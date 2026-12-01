@@ -54,6 +54,13 @@ body {
   width:34px;
   height:34px
 }
+
+.brand-logo {
+  display:block;
+  height:42px;
+  object-fit:contain;
+  width:165px
+}
 .main-nav {
   display:flex;
   gap:28px;

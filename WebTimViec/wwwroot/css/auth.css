@@ -51,6 +51,14 @@
 .form-heading .brand-mark {
   margin-bottom:20px
 }
+
+.auth-logo {
+  display:block;
+  height:42px;
+  margin-bottom:20px;
+  object-fit:contain;
+  width:165px
+}
 .form-heading h2 {
   margin:0;
   font-size:28px
