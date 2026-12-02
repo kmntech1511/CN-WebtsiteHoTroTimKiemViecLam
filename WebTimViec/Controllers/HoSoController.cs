@@ -132,6 +132,7 @@ public class HoSoController(AppDbContext context) : Controller
             HoTen = user.HoTen,
             Email = user.Email,
             Sdt = user.Sdt,
+            AvatarUrl = user.AnhDaiDienSmall,
             SoHoSo = user.HoSoTimViecs.Count,
             SoKyNang = user.HoSoTimViecs.Sum(x => x.CoKyNangs.Count),
             SoKinhNghiem = user.HoSoTimViecs.Sum(x => x.KinhNghiemLamViecs.Count),

@@ -18,16 +18,22 @@
 
         <div class="profile-overview">
             <div class="profile-user-card">
-                <div class="large-avatar">@Model.HoTen.FirstOrDefault()</div>
+                <div class="large-avatar" aria-hidden="true">
+                    @if (!string.IsNullOrWhiteSpace(Model.AvatarUrl))
+                    {
+                        <img src="@Model.AvatarUrl" alt="" />
+                    }
+                    else
+                    {
+                        @Model.HoTen.FirstOrDefault()
+                    }
+                </div>
                 <div>
                     <h2>@Model.HoTen</h2>
                     <p>@Model.Email</p>
                     <small>@(Model.Sdt ?? "Chưa cập nhật số điện thoại")</small>
                 </div>
-                @if (Model.HoSos.Count > 0)
-                {
-                <a class="outline-button" asp-action="Edit" asp-route-id="@Model.HoSos.First().MaHoSo">Chỉnh sửa</a>
-            }
+                <a class="outline-button" asp-controller="Account" asp-action="EditProfile">Chỉnh sửa</a>
         </div>
         <div class="completion-card">
             <div class="completion-top"><strong>Mức độ hoàn thiện</strong><b>@(Model.SoHoSo > 0 ? "60%" : "20%")</b></div>

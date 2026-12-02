@@ -5,6 +5,7 @@ public class HoSoDashboardViewModel
     public string HoTen { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
     public string? Sdt { get; set; }
+    public string? AvatarUrl { get; set; }
     public int SoHoSo { get; set; }
     public int SoKyNang { get; set; }
     public int SoKinhNghiem { get; set; }
