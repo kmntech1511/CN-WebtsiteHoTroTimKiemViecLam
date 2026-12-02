@@ -140,6 +140,8 @@ CREATE TABLE HoSoTimViec (
     NgayTao            DATETIME2      NOT NULL CONSTRAINT DF_HoSo_NgayTao DEFAULT SYSDATETIME(),
     NgayCapNhat        DATETIME2      NULL,
     TrangThai          BIT            NOT NULL CONSTRAINT DF_HoSo_TrangThai DEFAULT 1,
+    CongKhai           BIT            NOT NULL CONSTRAINT DF_HoSo_CongKhai DEFAULT 0,
+    CongKhaiChiTiet    BIT            NOT NULL CONSTRAINT DF_HoSo_CongKhaiChiTiet DEFAULT 0,
     CONSTRAINT PK_HoSoTimViec PRIMARY KEY (MaHoSo),
     CONSTRAINT FK_HoSo_NguoiDung FOREIGN KEY (MaNguoiDung) REFERENCES NguoiDung(MaNguoiDung),
     CONSTRAINT CK_HoSo_MucLuong CHECK (MucLuongMongMuon IS NULL OR MucLuongMongMuon >= 0)
