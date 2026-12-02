@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Giới thiệu";
+    bool signedIn = User.Identity?.IsAuthenticated == true;
+}
+
+<link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
+
+<section class="about-hero">
+    <div class="container about-hero-grid">
+        <div class="about-intro">
+            <span class="eyebrow">VỀ PROFILEVIET</span>
+            <h1>Hồ sơ rõ ràng, <em>cơ hội rộng mở.</em></h1>
+            <p>
+                ProfileViet giúp người lao động tập hợp kinh nghiệm, kỹ năng và bằng cấp
+                vào một hồ sơ tìm việc dễ cập nhật, sẵn sàng giới thiệu khi có cơ hội.
+            </p>
+            <div class="about-actions">
+                @if (signedIn)
+                {
+                    <a class="button" asp-controller="HoSo" asp-action="Index">Hồ sơ của tôi</a>
+                }
+                else
+                {
+                    <a class="button" asp-controller="Account" asp-action="Register">Bắt đầu tạo hồ sơ</a>
+                }
+                <a class="about-guide" asp-action="Index" asp-fragment="how-it-works">Xem hướng dẫn <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+
+        <div class="about-purpose">
+            <img src="~/images/branding/logo-icon.svg" alt="" width="56" height="56" />
+            <h2>Vì sao có ProfileViet?</h2>
+            <p>
+                Thông tin tìm việc thường nằm rải rác ở nhiều nơi. ProfileViet gom các thông tin ấy
+                vào một hồ sơ có cấu trúc, giúp bạn dễ nhìn lại năng lực và bổ sung những gì còn thiếu.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="about-features">
+    <div class="container">
+        <h2>Bạn có thể làm gì trên ProfileViet?</h2>
+        <div class="about-feature-grid">
+            <article>
+                <h3>Xây dựng hồ sơ</h3>
+                <p>Giới thiệu bản thân và ghi rõ mục tiêu, địa điểm cũng như hình thức làm việc mong muốn.</p>
+            </article>
+            <article>
+                <h3>Bổ sung năng lực</h3>
+                <p>Sắp xếp kinh nghiệm, kỹ năng, bằng cấp và chứng chỉ theo từng hồ sơ.</p>
+            </article>
+            <article>
+                <h3>Khám phá ngành nghề</h3>
+                <p>Tham khảo các nhóm ngành và chọn những ngành nghề phù hợp với định hướng của bạn.</p>
+            </article>
+        </div>
+    </div>
+</section>

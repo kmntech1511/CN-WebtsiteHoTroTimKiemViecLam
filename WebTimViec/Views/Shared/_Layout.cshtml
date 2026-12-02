@@ -23,7 +23,8 @@
                     <a asp-controller="Home" asp-action="Index">Trang chủ</a>
                     <a href="/Home/Index#categories">Ngành nghề</a>
                     <a href="/Home/Index#how-it-works">Hướng dẫn</a>
-                    <a asp-controller="Home" asp-action="Privacy">Giới thiệu</a>
+                    <a asp-controller="Home" asp-action="About"
+                       aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "About" ? "page" : null)">Giới thiệu</a>
                 </nav>
 
                 <div class="nav-actions">
