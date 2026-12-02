@@ -1,0 +1,105 @@
+@model WebTimViec.Models.Account.PersonalProfileViewModel
+@{
+    ViewData["Title"] = "Thông tin cá nhân";
+}
+
+<link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+
+<section class="profile-page personal-profile-page">
+    <div class="container form-page-container">
+        <div class="profile-heading">
+            <div>
+                <h1>Thông tin cá nhân</h1>
+            </div>
+            <a class="outline-button" asp-controller="HoSo" asp-action="Index">← Hồ sơ của tôi</a>
+        </div>
+
+        <div class="resume-form-card">
+            @if (TempData["ProfileSuccess"] is string message)
+            {
+                <div class="profile-save-confirmation" role="status">
+                    <span class="profile-save-check" aria-hidden="true">✓</span>
+                    <div>
+                        <strong>Lưu thành công</strong>
+                        <p>@message</p>
+                    </div>
+                </div>
+            }
+
+            <form class="resume-form" asp-action="EditProfile" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                <div class="profile-photo-field">
+                    <label class="profile-photo-picker" asp-for="Avatar">
+                        <input asp-for="Avatar" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="avatar-hint" />
+                        <span class="profile-photo-initial" aria-hidden="true">@Model.HoTen.FirstOrDefault()</span>
+                        <img class="profile-photo-preview" src="@Model.AvatarUrl" alt="" hidden="@(string.IsNullOrEmpty(Model.AvatarUrl))" />
+                        <span class="profile-photo-action">Đổi ảnh đại diện</span>
+                    </label>
+                    <div class="profile-photo-copy">
+                        <label class="profile-photo-link" asp-for="Avatar">Đổi ảnh đại diện</label>
+                        <p class="form-hint" id="avatar-hint">PNG, JPEG hoặc WebP · tối đa 2 MB</p>
+                        <p class="form-hint" data-avatar-status role="status" hidden></p>
+                        <span asp-validation-for="Avatar" class="field-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-section-title">
+                    <h2>Thông tin cơ bản</h2>
+                    <p>Họ và tên là bắt buộc. Các trường còn lại có thể để trống.</p>
+                </div>
+
+                <div class="form-two-columns">
+                    <div>
+                        <label asp-for="HoTen"></label>
+                        <input asp-for="HoTen" autocomplete="name" required />
+                        <span asp-validation-for="HoTen" class="field-error"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Sdt"></label>
+                        <input asp-for="Sdt" type="tel" autocomplete="tel" />
+                        <span asp-validation-for="Sdt" class="field-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-two-columns">
+                    <div>
+                        <label asp-for="NgaySinh"></label>
+                        <input asp-for="NgaySinh" type="text" placeholder="dd/mm/yyyy" maxlength="10" autocomplete="bday" />
+                        <span asp-validation-for="NgaySinh" class="field-error"></span>
+                    </div>
+                    <div>
+                        <label asp-for="GioiTinh"></label>
+                        <select asp-for="GioiTinh">
+                            <option value="">Chưa cung cấp</option>
+                            <option value="Nam">Nam</option>
+                            <option value="Nữ">Nữ</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                        <span asp-validation-for="GioiTinh" class="field-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-section-title personal-profile-signin">
+                    <h2>Thông tin đăng nhập</h2>
+                </div>
+
+                <div class="form-two-columns">
+                    <div>
+                        <label for="profile-username">Tên đăng nhập</label>
+                        <input id="profile-username" value="@Model.TenDangNhap" readonly />
+                    </div>
+                    <div>
+                        <label for="profile-email">Email</label>
+                        <input id="profile-email" type="email" value="@Model.Email" readonly />
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a class="outline-button" asp-controller="HoSo" asp-action="Index">Hủy</a>
+                    <button class="button" type="submit">Lưu thông tin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

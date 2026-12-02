@@ -779,3 +779,176 @@
     gap: 0;
   }
 }
+.profile-save-confirmation {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    margin-bottom: 24px;
+    border: 1px solid #a7e5c3;
+    border-radius: 12px;
+    background: #effcf5;
+    color: #135637;
+}
+
+.profile-save-confirmation p {
+    margin: 2px 0 0;
+}
+
+.profile-save-check {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #c9f3da;
+    color: #146c43;
+    font-weight: 800;
+}
+
+.profile-photo-field {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.profile-page.personal-profile-page {
+    padding-block: clamp(28px, 5vw, 56px);
+}
+
+.personal-profile-page .form-page-container {
+    max-width: 800px;
+}
+
+.personal-profile-page .resume-form-card {
+    padding: clamp(20px, 4vw, 32px);
+}
+
+.personal-profile-page .resume-form {
+    gap: 14px;
+}
+
+.personal-profile-page .profile-photo-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px;
+    margin-bottom: 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f5f8ff;
+    text-align: start;
+}
+
+.personal-profile-page .resume-form .profile-photo-picker {
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.personal-profile-page .profile-photo-action {
+    padding: 5px 8px 8px;
+    font-size: 11px;
+    text-align: center;
+}
+
+.personal-profile-page .profile-photo-link {
+    display: inline-block;
+    margin: 0 0 4px;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.personal-profile-page .form-section-title {
+    margin: 0;
+    padding-bottom: 10px;
+}
+
+.personal-profile-page .personal-profile-signin {
+    margin-top: 10px;
+}
+
+.personal-profile-page .resume-form input[readonly] {
+    background: #f5f7fa;
+}
+
+.personal-profile-page .form-actions {
+    margin-top: 6px;
+    padding-top: 16px;
+}
+
+.resume-form .profile-photo-picker {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 120px;
+    height: 120px;
+    overflow: hidden;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #eaf1ff;
+    box-shadow: 0 0 0 1px var(--line);
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.profile-photo-picker:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+.resume-form .profile-photo-picker input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    clip-path: inset(50%);
+}
+
+.profile-photo-initial {
+    font-size: 40px;
+}
+
+.profile-photo-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-photo-action {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 8px 10px 14px;
+    background: #14284de8;
+    color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .profile-photo-action {
+        opacity: 0;
+    }
+
+    .profile-photo-picker:hover .profile-photo-action,
+    .profile-photo-picker:focus-within .profile-photo-action {
+        opacity: 1;
+    }
+}
+.profile-user-card .large-avatar {
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.profile-user-card .large-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

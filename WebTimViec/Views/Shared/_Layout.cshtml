@@ -30,14 +30,22 @@
                     @if (User.Identity?.IsAuthenticated == true)
                     {
                     <details class="profile-menu">
-                        <summary class="profile-trigger">
-                            <span class="profile-avatar">@(User.Identity.Name?.FirstOrDefault() ?? 'U')</span>
+                        <summary class="profile-trigger" aria-label="Tài khoản của @User.Identity.Name">
+                            <span class="profile-avatar">
+                                @if (User.FindFirst("ProfileAvatar")?.Value is string avatarUrl)
+                                {
+                                    <img src="@avatarUrl" alt="" />
+                                }
+                                else
+                                {
+                                    @(User.Identity.Name?.FirstOrDefault() ?? 'U')
+                                }
+                            </span>
                             <span class="profile-name">@User.Identity.Name</span>
-                            <span class="profile-chevron">⌄</span>
                         </summary>
                         <div class="profile-dropdown">
                             <a href="/HoSo">Hồ sơ của tôi</a>
-                            <a href="/HoSo/Edit">Chỉnh sửa hồ sơ</a>
+                            <a asp-controller="Account" asp-action="EditProfile">Chỉnh sửa hồ sơ</a>
                             <form asp-controller="Account" asp-action="Logout" method="post">
                                 <button type="submit">Đăng xuất</button>
                             </form>
