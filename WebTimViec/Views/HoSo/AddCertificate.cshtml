@@ -37,12 +37,13 @@
                         <div>
                             <label asp-for="NgayCap">
                             </label>
-                            <input asp-for="NgayCap" type="date" />
+                            <input asp-for="NgayCap" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" />
+                            <span asp-validation-for="NgayCap" class="field-error"></span>
                         </div>
                         <div>
                             <label asp-for="NgayHetHan">
                             </label>
-                            <input asp-for="NgayHetHan" type="date" />
+                            <input asp-for="NgayHetHan" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" />
                             <span asp-validation-for="NgayHetHan" class="field-error">
                             </span>
                         </div>

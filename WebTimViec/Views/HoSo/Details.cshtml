@@ -36,7 +36,7 @@
                 </div>@if(Model.KinhNghiems.Count==0){<p class="muted-text">Chưa cập nhật kinh nghiệm.</p>}else{foreach(var item in Model.KinhNghiems){<div class="detail-item">
                 <h4>@item.ChucDanh</h4>
                 <strong>@item.TenCongTy</strong>
-                <small>@(item.DiaDiem ?? "") · @item.TuNgay.ToString("MM/yyyy") - @(item.DenNgay?.ToString("MM/yyyy") ?? "Hiện tại")</small>@if(!string.IsNullOrWhiteSpace(item.MoTa)){<p class="pre-line">@item.MoTa</p>}</div>}}</section>
+                <small>@(item.DiaDiem ?? "") · @item.TuNgay.ToString("dd/MM/yyyy") - @(item.DenNgay?.ToString("dd/MM/yyyy") ?? "Hiện tại")</small>@if(!string.IsNullOrWhiteSpace(item.MoTa)){<p class="pre-line">@item.MoTa</p>}</div>}}</section>
             </div>
             <aside class="detail-side">
                 <section class="detail-section">

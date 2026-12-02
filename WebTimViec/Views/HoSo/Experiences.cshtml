@@ -38,7 +38,7 @@
                 <div class="experience-content">
                     <h2>@item.ChucDanh</h2>
                     <strong>@item.TenCongTy</strong>
-                    <p>@(item.DiaDiemLamViec ?? "Chưa cập nhật địa điểm") · @item.TuNgay.ToString("MM/yyyy") - @(item.DenNgay?.ToString("MM/yyyy") ?? "Hiện tại")</p>
+                    <p>@(item.DiaDiemLamViec ?? "Chưa cập nhật địa điểm") · @item.TuNgay.ToString("dd/MM/yyyy") - @(item.DenNgay?.ToString("dd/MM/yyyy") ?? "Hiện tại")</p>
                     @if (!string.IsNullOrWhiteSpace(item.MoTaCongViec))
                     {
                     <div class="experience-description">@item.MoTaCongViec</div>

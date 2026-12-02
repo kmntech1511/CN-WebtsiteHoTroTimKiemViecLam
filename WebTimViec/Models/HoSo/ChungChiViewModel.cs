@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc;
 
 namespace WebTimViec.Models.HoSo;
 
@@ -14,9 +15,11 @@ public class ChungChiViewModel
     public string? SoHieu { get; set; }
 
     [Display(Name = "Ngày cấp")]
+    [ModelBinder(BinderType = typeof(DayMonthYearDateBinder))]
     public DateOnly? NgayCap { get; set; }
 
     [Display(Name = "Ngày hết hạn")]
+    [ModelBinder(BinderType = typeof(DayMonthYearDateBinder))]
     public DateOnly? NgayHetHan { get; set; }
 
     [StringLength(200)]

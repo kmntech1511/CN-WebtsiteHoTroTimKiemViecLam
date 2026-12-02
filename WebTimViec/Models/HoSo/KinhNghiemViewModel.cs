@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc;
 
 namespace WebTimViec.Models.HoSo;
 
@@ -23,9 +24,11 @@ public class KinhNghiemViewModel
 
     [Required(ErrorMessage = "Vui lòng chọn ngày bắt đầu.")]
     [Display(Name = "Từ ngày")]
+    [ModelBinder(BinderType = typeof(DayMonthYearDateBinder))]
     public DateOnly TuNgay { get; set; } = DateOnly.FromDateTime(DateTime.Today);
 
     [Display(Name = "Đến ngày")]
+    [ModelBinder(BinderType = typeof(DayMonthYearDateBinder))]
     public DateOnly? DenNgay { get; set; }
 
     [StringLength(1000)]

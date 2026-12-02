@@ -11,8 +11,16 @@
         <label asp-for="DiaDiemLamViec"></label>
         <input asp-for="DiaDiemLamViec" placeholder="Ví dụ: Thành phố Hồ Chí Minh" />
         <div class="form-two-columns">
-            <div><label asp-for="TuNgay"></label><input asp-for="TuNgay" type="date" /><span asp-validation-for="TuNgay" class="field-error"></span></div>
-            <div><label asp-for="DenNgay"></label><input asp-for="DenNgay" type="date" /><span asp-validation-for="DenNgay" class="field-error"></span></div>
+            <div>
+                <label asp-for="TuNgay"></label>
+                <input asp-for="TuNgay" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" />
+                <span asp-validation-for="TuNgay" class="field-error"></span>
+            </div>
+            <div>
+                <label asp-for="DenNgay"></label>
+                <input asp-for="DenNgay" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" />
+                <span asp-validation-for="DenNgay" class="field-error"></span>
+            </div>
         </div>
         <label asp-for="MoTaCongViec"></label>
         <textarea asp-for="MoTaCongViec" rows="6" placeholder="Mô tả vai trò, công việc và thành tựu của bạn..."></textarea>
