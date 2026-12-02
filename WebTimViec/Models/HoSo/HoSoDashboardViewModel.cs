@@ -21,6 +21,8 @@ public class HoSoSummaryViewModel
     public string? DiaDiemMongMuon { get; set; }
     public string? HinhThucLamViec { get; set; }
     public bool TrangThai { get; set; }
+    public bool CongKhai { get; set; }
+    public bool CongKhaiChiTiet { get; set; }
     public DateTime NgayTao { get; set; }
     public DateTime NgayCapNhat { get; set; }
 }

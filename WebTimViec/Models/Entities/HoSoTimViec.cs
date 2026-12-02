@@ -27,6 +27,9 @@ public partial class HoSoTimViec
 
     public bool TrangThai { get; set; }
 
+    public bool CongKhai { get; set; }
+    public bool CongKhaiChiTiet { get; set; }
+
     public virtual ICollection<CoBangCap> CoBangCaps { get; set; } = new List<CoBangCap>();
 
     public virtual ICollection<CoKyNang> CoKyNangs { get; set; } = new List<CoKyNang>();

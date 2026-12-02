@@ -10,6 +10,34 @@ namespace WebTimViec.Controllers;
 [Authorize]
 public class HoSoController(AppDbContext context) : Controller
 {
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetPublic(int id, bool congKhai, bool congKhaiChiTiet = false)
+    {
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int userId))
+        {
+            return Challenge();
+        }
+
+        var resume = await context.HoSoTimViecs.SingleOrDefaultAsync(x =>
+            x.MaHoSo == id && x.MaNguoiDung == userId && x.MaNguoiDungNavigation.TrangThai);
+
+        if (resume is null)
+        {
+            return NotFound();
+        }
+
+        if (congKhai && !resume.TrangThai)
+        {
+            return BadRequest();
+        }
+
+        resume.CongKhai = congKhai;
+        resume.CongKhaiChiTiet = congKhai && congKhaiChiTiet;
+        await context.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
+    }
+
     [HttpGet]
     public IActionResult Create() => View(new CreateHoSoViewModel());
 
@@ -147,6 +175,8 @@ public class HoSoController(AppDbContext context) : Controller
                     DiaDiemMongMuon = x.DiaDiemMongMuon,
                     HinhThucLamViec = x.HinhThucLamViec,
                     TrangThai = x.TrangThai,
+                    CongKhai = x.CongKhai,
+                    CongKhaiChiTiet = x.CongKhaiChiTiet,
                     NgayTao = x.NgayTao,
                     NgayCapNhat = x.NgayCapNhat ?? x.NgayTao
                 })

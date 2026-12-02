@@ -1,4 +1,6 @@
+@model IReadOnlyList<WebTimViec.Models.HoSo.PublicResumeViewModel>
 @{ ViewData["Title"] = "Trang chủ"; }
+<link rel="stylesheet" href="~/css/public-resumes.css" asp-append-version="true" />
 <section class="hero">
     <div class="container hero-grid">
         <div class="hero-copy">
@@ -6,18 +8,19 @@
 
             <h1>Tự tin giới thiệu <em>năng lực</em> của bạn.</h1>
 
-            <p>ProfileViet giúp người lao động lưu trữ, hoàn thiện và chia sẻ hồ sơ tìm việc một cách rõ ràng, chuyên nghiệp.</p>
+            <p>ProfileViet giúp bạn tạo và hoàn thiện hồ sơ tìm việc với kinh nghiệm, kỹ năng và bằng cấp được trình bày rõ ràng.</p>
 
             <div class="hero-actions">
-                <a class="button" href="#categories">Khám phá ngành nghề <span>→</span>
-
-            </a>
-
-            <a class="text-link" href="#how-it-works">Tìm hiểu thêm <span>↗</span>
-
-        </a>
-
-    </div>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="button" asp-controller="HoSo" asp-action="Index">Hồ sơ của tôi <span aria-hidden="true">→</span></a>
+                }
+                else
+                {
+                    <a class="button" asp-controller="Account" asp-action="Register">Tạo hồ sơ tìm việc <span aria-hidden="true">→</span></a>
+                }
+                <a class="text-link" href="#categories">Khám phá ngành nghề <span aria-hidden="true">↗</span></a>
+            </div>
 
     <div class="hero-note">
         <span class="avatar-stack">
@@ -72,7 +75,7 @@
 
     </div>
 
-    <div class="floating-badge badge-check">✓ <span>Hồ sơ nổi bật</span>
+    <div class="floating-badge badge-check">✓ <span>Hồ sơ mẫu</span>
 
 </div>
 
@@ -141,6 +144,68 @@
 
 </div>
 
+</section>
+
+<section class="section" id="public-resumes">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Khám phá hồ sơ</h2>
+        </div>
+        @if (Model.Count == 0)
+        {
+            <p class="public-resume-card">Chưa có hồ sơ nào được công khai.</p>
+        }
+        else
+        {
+            <div class="public-resume-grid">
+                @foreach (var resume in Model)
+                {
+                    <article class="public-resume-card">
+                        <div class="public-resume-card-header">
+                            <span class="public-resume-initial" aria-hidden="true">@resume.HoTen.FirstOrDefault()</span>
+                            <div>
+                                <h3>@resume.TieuDe</h3>
+                                <p>@resume.HoTen</p>
+                            </div>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(resume.DiaDiem))
+                        {
+                            <p class="public-resume-card-meta">@resume.DiaDiem</p>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(resume.TruongDaoTao) || resume.ChungChiTomTat.Count > 0)
+                        {
+                            <dl class="public-resume-card-credentials">
+                                @if (!string.IsNullOrWhiteSpace(resume.TruongDaoTao))
+                                {
+                                    <dt>Trường đào tạo</dt>
+                                    <dd>@resume.TruongDaoTao</dd>
+                                }
+                                @if (resume.ChungChiTomTat.Count > 0)
+                                {
+                                    <dt>Chứng chỉ</dt>
+                                    <dd>@string.Join(" · ", resume.ChungChiTomTat)</dd>
+                                }
+                            </dl>
+                        }
+                        @if (resume.KyNangs.Count > 0)
+                        {
+                            <ul class="public-resume-skills" aria-label="Kỹ năng">
+                                @foreach (var skill in resume.KyNangs.Take(3))
+                                {
+                                    <li>@skill</li>
+                                }
+                                @if (resume.KyNangs.Count > 3)
+                                {
+                                    <li>+@(resume.KyNangs.Count - 3) kỹ năng</li>
+                                }
+                            </ul>
+                        }
+                        <a class="button button-small" asp-action="PublicResume" asp-route-id="@resume.Id">Xem hồ sơ</a>
+                    </article>
+                }
+            </div>
+        }
+    </div>
 </section>
 
 <section class="process-section" id="how-it-works">
