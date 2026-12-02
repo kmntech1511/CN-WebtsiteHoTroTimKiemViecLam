@@ -205,6 +205,7 @@ public class HoSoController(AppDbContext context) : Controller
         {
             MaHoSo = resume.MaHoSo,
             HoTen = resume.MaNguoiDungNavigation.HoTen,
+            AvatarUrl = resume.MaNguoiDungNavigation.AnhDaiDienSmall,
             Email = resume.MaNguoiDungNavigation.Email,
             Sdt = resume.MaNguoiDungNavigation.Sdt,
             TieuDe = resume.TieuDe,

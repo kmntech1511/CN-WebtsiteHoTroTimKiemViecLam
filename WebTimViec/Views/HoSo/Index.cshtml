@@ -77,7 +77,9 @@
                         bool isPublic = resume.CongKhai && resume.TrangThai;
                         <article class="resume-card dashboard-resume">
                             <div class="dashboard-resume-info">
-                                <span class="resume-status @(isPublic ? "" : "resume-status-private")">@(isPublic ? "Công khai" : "Riêng tư")</span>
+                                <span class="resume-status @(isPublic ? "" : "resume-status-private")">
+                                    @(isPublic ? (resume.CongKhaiChiTiet ? "Công khai đầy đủ" : "Công khai bản cơ bản") : "Riêng tư")
+                                </span>
                                 <h3>@resume.TieuDe</h3>
                                 <p>@(resume.DiaDiemMongMuon ?? "Chưa cập nhật địa điểm") · @(resume.HinhThucLamViec ?? "Chưa cập nhật hình thức")</p>
                                 <div class="resume-dates">
@@ -92,19 +94,20 @@
                                 @if (resume.TrangThai || resume.CongKhai)
                                 {
                                     <form asp-action="SetPublic" asp-route-id="@resume.MaHoSo" method="post"
-                                          onsubmit="return this.elements.congKhai.value !== 'true' || confirm('Khách sẽ xem được họ tên, tiêu đề, giới thiệu, địa điểm, hình thức làm việc và kỹ năng. Hãy kiểm tra nội dung trước khi công khai.');">
+                                          onsubmit="return this.elements.congKhai.value !== 'true' || confirm('Khách sẽ xem được ảnh đại diện, họ tên, thông tin CV, mục tiêu nghề nghiệp, kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề. Hãy kiểm tra nội dung trước khi công khai.');">
                                         <input type="hidden" name="congKhai" value="@(resume.CongKhai ? "false" : "true")" />
-                                        <button class="outline-button" type="submit">@(resume.CongKhai ? "Thu hồi" : "Công khai")</button>
+                                        <input type="hidden" name="congKhaiChiTiet" value="@(resume.CongKhai ? "false" : "true")" />
+                                        <button class="outline-button" type="submit">@(resume.CongKhai ? "Thu hồi" : "Công khai đầy đủ")</button>
                                     </form>
                                 }
                                 @if (resume.CongKhai && resume.TrangThai)
                                 {
                                     <a class="outline-button" asp-controller="Home" asp-action="PublicResume" asp-route-id="@resume.MaHoSo">Xem bản công khai</a>
                                     <form asp-action="SetPublic" asp-route-id="@resume.MaHoSo" method="post"
-                                          onsubmit="return this.elements.congKhaiChiTiet.value !== 'true' || confirm('Khách sẽ xem được các mục kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề. Hãy kiểm tra mô tả để tránh chia sẻ thông tin riêng tư.');">
+                                          onsubmit="return this.elements.congKhaiChiTiet.value !== 'true' || confirm('Khách sẽ xem được mục tiêu nghề nghiệp, kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề. Hãy kiểm tra nội dung trước khi công khai.');">
                                         <input type="hidden" name="congKhai" value="true" />
                                         <input type="hidden" name="congKhaiChiTiet" value="@(resume.CongKhaiChiTiet ? "false" : "true")" />
-                                        <button class="outline-button" type="submit">@(resume.CongKhaiChiTiet ? "Ẩn nội dung bổ sung" : "Công khai nội dung bổ sung")</button>
+                                        <button class="outline-button" type="submit">@(resume.CongKhaiChiTiet ? "Chỉ hiện bản cơ bản" : "Công khai đầy đủ")</button>
                                     </form>
                                 }
                             </div>

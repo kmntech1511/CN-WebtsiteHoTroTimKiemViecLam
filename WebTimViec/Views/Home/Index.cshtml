@@ -162,7 +162,16 @@
                 {
                     <article class="public-resume-card">
                         <div class="public-resume-card-header">
-                            <span class="public-resume-initial" aria-hidden="true">@resume.HoTen.FirstOrDefault()</span>
+                            <span class="public-resume-initial" aria-hidden="true">
+                                @if (!string.IsNullOrWhiteSpace(resume.AvatarUrl))
+                                {
+                                    <img src="@resume.AvatarUrl" alt="" width="42" height="42" loading="lazy" />
+                                }
+                                else
+                                {
+                                    @resume.HoTen.FirstOrDefault()
+                                }
+                            </span>
                             <div>
                                 <h3>@resume.TieuDe</h3>
                                 <p>@resume.HoTen</p>

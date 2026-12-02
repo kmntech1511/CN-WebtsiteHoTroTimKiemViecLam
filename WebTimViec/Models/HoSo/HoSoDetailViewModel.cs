@@ -3,7 +3,10 @@ namespace WebTimViec.Models.HoSo;
 public class HoSoDetailViewModel
 {
     public int MaHoSo { get; set; }
+    public bool IsPublicView { get; set; }
+    public bool ShowAdditionalSections { get; set; } = true;
     public string HoTen { get; set; } = string.Empty;
+    public string? AvatarUrl { get; set; }
     public string Email { get; set; } = string.Empty;
     public string? Sdt { get; set; }
     public string TieuDe { get; set; } = string.Empty;

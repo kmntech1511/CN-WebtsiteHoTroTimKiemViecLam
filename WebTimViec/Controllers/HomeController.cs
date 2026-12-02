@@ -29,11 +29,12 @@ public class HomeController(AppDbContext context) : Controller
             return NotFound();
         }
 
-        resume.Sections = await VisibleResumes()
+        var sections = await VisibleResumes()
             .Where(x => x.MaHoSo == id && x.CongKhaiChiTiet)
             .AsSplitQuery()
             .Select(x => new PublicResumeSections
             {
+                MucTieuNgheNghiep = x.MucTieuNgheNghiep,
                 KinhNghiems = x.KinhNghiemLamViecs.OrderByDescending(e => e.TuNgay)
                     .Select(e => new ExperienceDetailViewModel
                     {
@@ -74,7 +75,25 @@ public class HomeController(AppDbContext context) : Controller
                     .OrderBy(n => n.TenNganh).Select(n => n.TenNganh).ToList()
             }).SingleOrDefaultAsync();
 
-        return View(resume);
+        return View("~/Views/HoSo/Details.cshtml", new HoSoDetailViewModel
+        {
+            MaHoSo = resume.Id,
+            IsPublicView = true,
+            ShowAdditionalSections = sections is not null,
+            HoTen = resume.HoTen,
+            AvatarUrl = resume.AvatarUrl,
+            TieuDe = resume.TieuDe,
+            GioiThieuBanThan = resume.GioiThieu,
+            MucTieuNgheNghiep = sections?.MucTieuNgheNghiep,
+            DiaDiemMongMuon = resume.DiaDiem,
+            HinhThucLamViec = resume.HinhThuc,
+            KinhNghiems = sections?.KinhNghiems ?? [],
+            KyNangs = sections?.KyNangs ?? resume.KyNangs
+                .Select(name => new SkillDetailViewModel { TenKyNang = name }).ToList(),
+            BangCaps = sections?.BangCaps ?? [],
+            ChungChis = sections?.ChungChis ?? [],
+            NganhNghes = sections?.NganhNghes ?? []
+        });
     }
 
     private IQueryable<WebTimViec.Models.Entities.HoSoTimViec> VisibleResumes()
@@ -90,6 +109,7 @@ public class HomeController(AppDbContext context) : Controller
             {
                 Id = x.MaHoSo,
                 HoTen = x.MaNguoiDungNavigation.HoTen,
+                AvatarUrl = x.MaNguoiDungNavigation.AnhDaiDienSmall,
                 TieuDe = x.TieuDe,
                 DiaDiem = x.DiaDiemMongMuon,
                 HinhThuc = x.HinhThucLamViec,
