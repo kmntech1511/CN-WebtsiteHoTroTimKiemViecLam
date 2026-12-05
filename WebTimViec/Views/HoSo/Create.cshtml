@@ -5,7 +5,7 @@
 
 <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
 
-<section class="profile-page create-resume-page">
+<section class="profile-page compact-resume-page">
     <div class="container form-page-container">
         <div class="profile-heading">
             <div>
@@ -22,14 +22,14 @@
                     <h2>Thông tin cơ bản</h2>
                 </div>
 
-                <div class="create-resume-field">
-                    <label asp-for="TieuDe">Tiêu đề hồ sơ <span class="create-resume-required">(bắt buộc)</span></label>
+                <div class="compact-resume-field">
+                    <label asp-for="TieuDe">Tiêu đề hồ sơ <span class="compact-resume-required">(bắt buộc)</span></label>
                     <input asp-for="TieuDe" placeholder="Ví dụ: Nhân viên hỗ trợ kỹ thuật" required aria-describedby="resume-title-error" />
                     <span asp-validation-for="TieuDe" id="resume-title-error" class="field-error"></span>
                 </div>
 
-                <div class="create-resume-grid create-resume-preferences">
-                    <div class="create-resume-field">
+                <div class="compact-resume-grid compact-resume-preferences">
+                    <div class="compact-resume-field">
                         <label asp-for="HinhThucLamViec"></label>
                         <select asp-for="HinhThucLamViec">
                             <option value="">Chưa xác định</option>
@@ -40,12 +40,12 @@
                         </select>
                         <span asp-validation-for="HinhThucLamViec" class="field-error"></span>
                     </div>
-                    <div class="create-resume-field">
+                    <div class="compact-resume-field">
                         <label asp-for="DiaDiemMongMuon"></label>
                         <input asp-for="DiaDiemMongMuon" placeholder="Ví dụ: Thành phố Hồ Chí Minh" />
                         <span asp-validation-for="DiaDiemMongMuon" class="field-error"></span>
                     </div>
-                    <div class="create-resume-field">
+                    <div class="compact-resume-field">
                         <label asp-for="MucLuongMongMuon">Mức lương mong muốn (VND)</label>
                         <input asp-for="MucLuongMongMuon" type="number" min="0" step="1" placeholder="Ví dụ: 10000000" aria-describedby="resume-salary-hint" />
                         <p id="resume-salary-hint" class="form-hint">Để trống nếu muốn thỏa thuận.</p>
@@ -53,16 +53,16 @@
                     </div>
                 </div>
 
-                <div class="form-section-title create-resume-summary">
+                <div class="form-section-title compact-resume-summary">
                     <h2>Giới thiệu và định hướng</h2>
                 </div>
-                <div class="create-resume-grid">
-                    <div class="create-resume-field">
+                <div class="compact-resume-grid">
+                    <div class="compact-resume-field">
                         <label asp-for="GioiThieuBanThan"></label>
                         <textarea asp-for="GioiThieuBanThan" rows="4" maxlength="500" placeholder="Tóm tắt kinh nghiệm và thế mạnh của bạn."></textarea>
                         <span asp-validation-for="GioiThieuBanThan" class="field-error"></span>
                     </div>
-                    <div class="create-resume-field">
+                    <div class="compact-resume-field">
                         <label asp-for="MucTieuNgheNghiep"></label>
                         <textarea asp-for="MucTieuNgheNghiep" rows="4" maxlength="500" placeholder="Bạn muốn làm công việc gì và phát triển theo hướng nào?"></textarea>
                         <span asp-validation-for="MucTieuNgheNghiep" class="field-error"></span>

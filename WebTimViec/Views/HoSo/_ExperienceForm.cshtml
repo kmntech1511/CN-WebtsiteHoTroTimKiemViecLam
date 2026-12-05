@@ -4,27 +4,48 @@
         <input asp-for="MaHoSo" type="hidden" />
         <input asp-for="MaKinhNghiem" type="hidden" />
         <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
-        <div class="form-two-columns">
-            <div><label asp-for="ChucDanh"></label><input asp-for="ChucDanh" placeholder="Ví dụ: Nhân viên kinh doanh" /><span asp-validation-for="ChucDanh" class="field-error"></span></div>
-            <div><label asp-for="TenCongTy"></label><input asp-for="TenCongTy" placeholder="Ví dụ: Công ty ABC" /><span asp-validation-for="TenCongTy" class="field-error"></span></div>
+        <div class="form-section-title">
+            <h2>Thông tin công việc</h2>
+            <p>Chức danh, tên công ty và ngày bắt đầu là bắt buộc.</p>
         </div>
-        <label asp-for="DiaDiemLamViec"></label>
-        <input asp-for="DiaDiemLamViec" placeholder="Ví dụ: Thành phố Hồ Chí Minh" />
-        <div class="form-two-columns">
-            <div>
-                <label asp-for="TuNgay"></label>
-                <input asp-for="TuNgay" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" />
+        <div class="compact-resume-grid">
+            <div class="compact-resume-field">
+                <label asp-for="ChucDanh"></label>
+                <input asp-for="ChucDanh" placeholder="Ví dụ: Nhân viên kinh doanh" required />
+                <span asp-validation-for="ChucDanh" class="field-error"></span>
+            </div>
+            <div class="compact-resume-field">
+                <label asp-for="TenCongTy"></label>
+                <input asp-for="TenCongTy" placeholder="Ví dụ: Công ty ABC" required />
+                <span asp-validation-for="TenCongTy" class="field-error"></span>
+            </div>
+        </div>
+        <div class="compact-resume-grid compact-resume-preferences">
+            <div class="compact-resume-field">
+                <label asp-for="DiaDiemLamViec"></label>
+                <input asp-for="DiaDiemLamViec" placeholder="Ví dụ: Thành phố Hồ Chí Minh" />
+                <span asp-validation-for="DiaDiemLamViec" class="field-error"></span>
+            </div>
+            <div class="compact-resume-field">
+                <label asp-for="TuNgay">Ngày bắt đầu</label>
+                <input asp-for="TuNgay" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" required />
                 <span asp-validation-for="TuNgay" class="field-error"></span>
             </div>
-            <div>
-                <label asp-for="DenNgay"></label>
-                <input asp-for="DenNgay" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" />
+            <div class="compact-resume-field">
+                <label asp-for="DenNgay">Ngày kết thúc</label>
+                <input asp-for="DenNgay" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" aria-describedby="experience-end-hint" />
+                <p id="experience-end-hint" class="form-hint">Để trống nếu bạn vẫn đang làm.</p>
                 <span asp-validation-for="DenNgay" class="field-error"></span>
             </div>
         </div>
-        <label asp-for="MoTaCongViec"></label>
-        <textarea asp-for="MoTaCongViec" rows="6" placeholder="Mô tả vai trò, công việc và thành tựu của bạn..."></textarea>
-        <span asp-validation-for="MoTaCongViec" class="field-error"></span>
-        <div class="form-actions"><a class="outline-button" asp-action="Experiences" asp-route-id="@Model.MaHoSo">Hủy</a><button class="button" type="submit">Lưu kinh nghiệm</button></div>
+        <div class="compact-resume-field">
+            <label asp-for="MoTaCongViec">Mô tả công việc <span class="compact-resume-required">(không bắt buộc)</span></label>
+            <textarea asp-for="MoTaCongViec" rows="4" maxlength="1000" placeholder="Tóm tắt trách nhiệm chính và kết quả bạn đạt được."></textarea>
+            <span asp-validation-for="MoTaCongViec" class="field-error"></span>
+        </div>
+        <div class="form-actions">
+            <a class="outline-button" asp-action="Experiences" asp-route-id="@Model.MaHoSo">Hủy</a>
+            <button class="button" type="submit">Lưu kinh nghiệm</button>
+        </div>
     </form>
 </div>
