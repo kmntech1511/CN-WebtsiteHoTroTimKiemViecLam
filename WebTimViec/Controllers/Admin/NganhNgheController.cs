@@ -4,13 +4,14 @@ using Microsoft.EntityFrameworkCore;
 using WebTimViec.Data;
 using WebTimViec.Models.Admin;
 using WebTimViec.Models.Entities;
+using WebTimViec.Services;
 
 namespace WebTimViec.Controllers.Admin;
 
 [Area("Admin")]
 [Authorize(Roles = "QuanTri")]
 [Route("Admin/[controller]/[action]")]
-public class NganhNgheController(AppDbContext context) : Controller
+public class NganhNgheController(AppDbContext context, IWebHostEnvironment environment) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index()
@@ -34,11 +35,13 @@ public class NganhNgheController(AppDbContext context) : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [RequestSizeLimit(3 * 1024 * 1024)]
     public async Task<IActionResult> Create(NganhNgheAdminViewModel model)
     {
         await LoadGroupsAsync();
 
-        if (await context.NganhNghes.AnyAsync(x => x.MaNhomNganh == model.MaNhomNganh && x.TenNganh == model.TenNganh.Trim()))
+        var extension = await ValidateImageAsync(model.AnhTaiLen);
+        if (ModelState.IsValid && await context.NganhNghes.AnyAsync(x => x.MaNhomNganh == model.MaNhomNganh && x.TenNganh == model.TenNganh.Trim()))
         {
             ModelState.AddModelError(nameof(model.TenNganh), "Tên ngành nghề đã tồn tại trong nhóm ngành này.");
         }
@@ -48,7 +51,7 @@ public class NganhNgheController(AppDbContext context) : Controller
             return View(model);
         }
 
-        context.NganhNghes.Add(new NganhNghe
+        var industry = new NganhNghe
         {
             MaNhomNganh = model.MaNhomNganh,
             TenNganh = model.TenNganh.Trim(),
@@ -58,9 +61,10 @@ public class NganhNgheController(AppDbContext context) : Controller
             HinhAnhLarge = Clean(model.HinhAnhLarge),
             TrangThai = model.TrangThai,
             NgayTao = DateTime.Now
-        });
+        };
+        context.NganhNghes.Add(industry);
 
-        await context.SaveChangesAsync();
+        await SaveIndustryAsync(industry, model.AnhTaiLen, extension);
         TempData["SuccessMessage"] = "Đã thêm ngành nghề.";
         return RedirectToAction(nameof(Index));
     }
@@ -81,6 +85,7 @@ public class NganhNgheController(AppDbContext context) : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [RequestSizeLimit(3 * 1024 * 1024)]
     public async Task<IActionResult> Edit(NganhNgheAdminViewModel model)
     {
         var industry = await context.NganhNghes.FindAsync(model.MaNganh);
@@ -92,7 +97,8 @@ public class NganhNgheController(AppDbContext context) : Controller
 
         await LoadGroupsAsync();
 
-        if (await context.NganhNghes.AnyAsync(x => x.MaNganh != model.MaNganh && x.MaNhomNganh == model.MaNhomNganh && x.TenNganh == model.TenNganh.Trim()))
+        var extension = await ValidateImageAsync(model.AnhTaiLen);
+        if (ModelState.IsValid && await context.NganhNghes.AnyAsync(x => x.MaNganh != model.MaNganh && x.MaNhomNganh == model.MaNhomNganh && x.TenNganh == model.TenNganh.Trim()))
         {
             ModelState.AddModelError(nameof(model.TenNganh), "Tên ngành nghề đã tồn tại trong nhóm ngành này.");
         }
@@ -110,7 +116,7 @@ public class NganhNgheController(AppDbContext context) : Controller
         industry.HinhAnhLarge = Clean(model.HinhAnhLarge);
         industry.TrangThai = model.TrangThai;
 
-        await context.SaveChangesAsync();
+        await SaveIndustryAsync(industry, model.AnhTaiLen, extension);
         TempData["SuccessMessage"] = "Đã cập nhật ngành nghề.";
         return RedirectToAction(nameof(Index));
     }
@@ -179,4 +185,52 @@ public class NganhNgheController(AppDbContext context) : Controller
     };
 
     private static string? Clean(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private async Task<string?> ValidateImageAsync(IFormFile? file)
+    {
+        if (file is null)
+        {
+            return null;
+        }
+
+        var extension = await ImageUpload.GetExtensionAsync(file);
+        if (extension is null)
+        {
+            ModelState.AddModelError(nameof(NganhNgheAdminViewModel.AnhTaiLen), "Chọn ảnh PNG, JPEG hoặc WebP tối đa 2 MB.");
+        }
+
+        return extension;
+    }
+
+    private async Task SaveIndustryAsync(NganhNghe industry, IFormFile? file, string? extension)
+    {
+        string? savedPath = null;
+        try
+        {
+            if (file is not null && extension is not null)
+            {
+                var fileName = $"{Guid.NewGuid():N}{extension}";
+                var folder = Path.Combine(environment.WebRootPath, "uploads", "industries");
+                Directory.CreateDirectory(folder);
+                savedPath = Path.Combine(folder, fileName);
+                await using (var output = System.IO.File.Create(savedPath))
+                {
+                    await file.CopyToAsync(output);
+                }
+
+                industry.HinhAnhSmall = $"/uploads/industries/{fileName}";
+            }
+
+            await context.SaveChangesAsync();
+        }
+        catch
+        {
+            if (savedPath is not null)
+            {
+                System.IO.File.Delete(savedPath);
+            }
+
+            throw;
+        }
+    }
 }

@@ -6,7 +6,7 @@ public class NganhNgheAdminViewModel
 {
     public int MaNganh { get; set; }
 
-    [Required(ErrorMessage = "Vui lòng chọn nhóm ngành.")]
+    [Range(1, int.MaxValue, ErrorMessage = "Vui lòng chọn nhóm ngành.")]
     [Display(Name = "Nhóm ngành")]
     public int MaNhomNganh { get; set; }
 
@@ -19,15 +19,18 @@ public class NganhNgheAdminViewModel
     [Display(Name = "Mô tả")]
     public string? MoTa { get; set; }
 
-    [StringLength(500)]
+    [Display(Name = "Ảnh đại diện ngành nghề")]
+    public IFormFile? AnhTaiLen { get; set; }
+
+    [StringLength(255)]
     [Display(Name = "Ảnh nhỏ")]
     public string? HinhAnhSmall { get; set; }
 
-    [StringLength(500)]
+    [StringLength(255)]
     [Display(Name = "Ảnh vừa")]
     public string? HinhAnhMedium { get; set; }
 
-    [StringLength(500)]
+    [StringLength(255)]
     [Display(Name = "Ảnh lớn")]
     public string? HinhAnhLarge { get; set; }
 
