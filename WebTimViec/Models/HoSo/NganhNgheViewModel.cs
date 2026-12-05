@@ -12,5 +12,6 @@ public class NganhNgheItemViewModel
     public int MaNganh { get; set; }
     public string TenNganh { get; set; } = string.Empty;
     public string? TenNhomNganh { get; set; }
+    public string? AnhDaiDien { get; set; }
     public bool DaChon { get; set; }
 }

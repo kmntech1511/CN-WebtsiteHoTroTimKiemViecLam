@@ -428,6 +428,9 @@ public class HoSoController(AppDbContext context) : Controller
                 MaNganh = x.MaNganh,
                 TenNganh = x.TenNganh,
                 TenNhomNganh = x.MaNhomNganhNavigation.TenNhomNganh,
+                AnhDaiDien = string.IsNullOrWhiteSpace(x.HinhAnhSmall)
+                    ? x.MaNhomNganhNavigation.HinhAnhSmall
+                    : x.HinhAnhSmall,
                 DaChon = selectedIds.Contains(x.MaNganh)
             }).ToList()
         };
