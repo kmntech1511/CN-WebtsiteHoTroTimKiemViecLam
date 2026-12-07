@@ -28,6 +28,13 @@
                 </nav>
 
                 <div class="nav-actions">
+                    @if (User.Identity?.IsAuthenticated == true && User.IsInRole("QuanTri"))
+                    {
+                        <a class="button button-small" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                            Về trang quản trị
+                        </a>
+                    }
+
                     @if (User.Identity?.IsAuthenticated == true)
                     {
                     <details class="profile-menu">
