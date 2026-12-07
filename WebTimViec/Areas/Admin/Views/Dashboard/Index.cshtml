@@ -1,3 +1,4 @@
+@model WebTimViec.Models.Admin.DashboardViewModel
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "Tổng quan";
@@ -15,32 +16,32 @@
     <div class="admin-stat-card">
         <span class="admin-stat-icon blue">♙</span>
         <div>
-            <strong>0</strong>
-            <small>Người tìm việc</small>
+            <strong>@Model.TongNguoiTimViec</strong>
+            <small>Tài khoản người tìm việc</small>
         </div>
     </div>
 
     <div class="admin-stat-card">
         <span class="admin-stat-icon green">▣</span>
         <div>
-            <strong>0</strong>
-            <small>Hồ sơ tìm việc</small>
+            <strong>@Model.TongHoSo</strong>
+            <small>Tổng hồ sơ tìm việc</small>
         </div>
     </div>
 
     <div class="admin-stat-card">
         <span class="admin-stat-icon orange">⌂</span>
         <div>
-            <strong>0</strong>
-            <small>Nhóm ngành</small>
+            <strong>@Model.TongNhomNganh</strong>
+            <small>Tổng nhóm ngành</small>
         </div>
     </div>
 
     <div class="admin-stat-card">
         <span class="admin-stat-icon purple">✦</span>
         <div>
-            <strong>0</strong>
-            <small>Ngành nghề</small>
+            <strong>@Model.TongNganhNghe</strong>
+            <small>Tổng ngành nghề</small>
         </div>
     </div>
 </div>
@@ -54,18 +55,18 @@
     </div>
 
     <div class="admin-quick-grid">
-        <a href="#">
-            <strong>Nhóm ngành</strong>
-            <span>Phân loại nhóm ngành tuyển dụng</span>
+        <a asp-area="Admin" asp-controller="NhomNganh" asp-action="Index">
+            <strong>Quản lý nhóm ngành</strong>
+            <span>Xem và cập nhật các nhóm ngành</span>
         </a>
 
-        <a href="#">
-            <strong>Ngành nghề</strong>
-            <span>Quản lý các ngành nghề</span>
+        <a asp-area="Admin" asp-controller="NganhNghe" asp-action="Create">
+            <strong>Thêm ngành nghề</strong>
+            <span>Tạo ngành nghề trong một nhóm có sẵn</span>
         </a>
 
-        <a href="#">
-            <strong>Kỹ năng</strong>
+        <a asp-area="Admin" asp-controller="KyNang" asp-action="Index">
+            <strong>Quản lý kỹ năng</strong>
             <span>Cập nhật danh mục kỹ năng</span>
         </a>
     </div>

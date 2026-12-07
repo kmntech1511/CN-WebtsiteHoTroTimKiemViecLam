@@ -23,7 +23,16 @@
                 </a>
 
                 <div class="admin-user">
-                    <span class="profile-avatar">@(User.Identity?.Name?.FirstOrDefault() ?? 'A')</span>
+                    <span class="profile-avatar" aria-hidden="true">
+                        @if (User.FindFirst("ProfileAvatar")?.Value is string avatarUrl && !string.IsNullOrWhiteSpace(avatarUrl))
+                        {
+                            <img src="@avatarUrl" alt="" width="34" height="34" />
+                        }
+                        else
+                        {
+                            @(User.Identity?.Name?.FirstOrDefault() ?? 'A')
+                        }
+                    </span>
                     @User.Identity?.Name
                 </div>
             </div>
