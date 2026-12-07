@@ -1,71 +1,88 @@
-@model IEnumerable<WebTimViec.Models.Entities.NhomNganh>
+@model IReadOnlyList<WebTimViec.Models.Entities.NhomNganh>
 
-    @{
-        Layout = "_AdminLayout";
-        ViewData["Title"] = "Nhóm ngành";
-    }
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Nhóm ngành";
+    string? keyword = ViewData["TuKhoa"] as string;
+    bool? trangThai = ViewData["TrangThai"] as bool?;
+}
 
-    <div class="admin-page-heading admin-heading-row">
-        <div>
-            <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
-            <h1>Nhóm ngành</h1>
-            <p>Quản lý các nhóm ngành được sử dụng khi tạo hồ sơ.</p>
-        </div>
-        <a class="admin-primary-button" href="@Url.Action("Create", "NhomNganh", new { area = "Admin" })">+ Thêm nhóm ngành</a>
+<div class="admin-page-heading admin-heading-row">
+    <div>
+        <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+        <h1>Nhóm ngành</h1>
+        <p>Quản lý danh mục nhóm ngành dùng trong hồ sơ.</p>
     </div>
+    <a class="admin-primary-button" asp-action="Create">+ Thêm nhóm ngành</a>
+</div>
 
-    @if (TempData["SuccessMessage"] is string message)
-    {
+@if (TempData["SuccessMessage"] is string message)
+{
     <div class="admin-alert success">@message</div>
 }
-
 @if (TempData["ErrorMessage"] is string errorMessage)
 {
-<div class="admin-alert error">@errorMessage</div>
+    <div class="admin-alert error">@errorMessage</div>
 }
 
-<section class="admin-panel admin-table-panel">
+<form asp-area="Admin" asp-controller="NhomNganh" asp-action="Index" method="get" role="search"
+      aria-label="Tìm nhóm ngành" class="admin-filter-form admin-filter-panel" data-group-search>
+    <div class="admin-filter-field">
+        <label for="tuKhoa">Tìm theo tên nhóm ngành</label>
+        <input id="tuKhoa" name="tuKhoa" type="search" value="@keyword" placeholder="Nhập tên nhóm ngành" />
+    </div>
+    <div class="admin-filter-field">
+        <label for="trangThai">Trạng thái</label>
+        <select id="trangThai" name="trangThai">
+            <option value="">Tất cả</option>
+            <option value="true" selected="@(trangThai == true)">Đang hoạt động</option>
+            <option value="false" selected="@(trangThai == false)">Đang ẩn</option>
+        </select>
+    </div>
+    <button class="admin-primary-button admin-search-button" type="submit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 4 4" />
+        </svg>
+        Tìm kiếm
+    </button>
+    <a class="admin-secondary-button" asp-area="Admin" asp-controller="NhomNganh" asp-action="Index" data-group-reset>Xóa bộ lọc</a>
+</form>
+
+<p class="admin-group-result-count" role="status" data-group-count>@Model.Count nhóm ngành</p>
+
+<section class="admin-panel admin-table-panel admin-group-panel">
     <div class="admin-table-wrapper">
-        <table class="admin-table">
+        <table class="admin-table admin-group-table">
             <thead>
                 <tr>
-                    <th>STT</th>
-                    <th>Tên nhóm ngành</th>
-                    <th>Mô tả</th>
-                    <th>Ngành nghề</th>
-                    <th>Trạng thái</th>
-                    <th class="admin-table-actions">Thao tác</th>
+                    <th scope="col">Tên nhóm ngành</th>
+                    <th scope="col">Mô tả</th>
+                    <th scope="col" class="admin-group-count">Ngành nghề</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Thao tác</th>
                 </tr>
             </thead>
-            <tbody>
-                @foreach (var group in Model)
-                {
-                <tr>
-                    <td>@group.ThuTuHienThi</td>
-                    <td class="admin-table-name">@group.TenNhomNganh</td>
-                    <td>@(string.IsNullOrWhiteSpace(group.MoTa) ? "Chưa có mô tả" : group.MoTa)</td>
-                    <td>@group.NganhNghes.Count</td>
-                    <td>
-                        <span class="admin-status @(group.TrangThai ? "active" : "inactive")">
-                            @(group.TrangThai ? "Đang hoạt động" : "Đang ẩn")
-                        </span>
-                    </td>
-                    <td class="admin-table-actions">
-                        <a class="admin-action-link" href="@Url.Action("Edit", "NhomNganh", new { area = "Admin", id = group.MaNhomNganh })">Sửa</a>
-                        <form action="@Url.Action("ToggleStatus", "NhomNganh", new { area = "Admin", id = group.MaNhomNganh })" method="post" class="admin-inline-form">
-                            @Html.AntiForgeryToken()
-                            <button class="admin-action-button" type="submit">
-                                @(group.TrangThai ? "Ẩn" : "Hiện")
-                            </button>
-                        </form>
-                        <form action="@Url.Action("Delete", "NhomNganh", new { area = "Admin", id = group.MaNhomNganh })" method="post" class="admin-inline-form" onsubmit="return confirm('Bạn có chắc muốn xóa nhóm ngành này không?');">
-                            @Html.AntiForgeryToken()
-                            <button class="admin-action-button danger" type="submit">Xóa</button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
+            <tbody data-group-results>
+                <partial name="_GroupRows" model="Model" />
+            </tbody>
+        </table>
+    </div>
 </section>
+
+<dialog class="admin-group-dialog" data-group-delete-dialog
+        aria-labelledby="group-delete-title" aria-describedby="group-delete-description">
+    <h2 id="group-delete-title">Chưa thể xóa nhóm ngành</h2>
+    <p id="group-delete-description">
+        Nhóm <strong data-blocked-group-name></strong> vẫn còn ngành nghề.
+        Bạn có thể ẩn nhóm hoặc chuyển các ngành nghề sang nhóm khác trước khi xóa.
+    </p>
+    <form method="dialog">
+        <button class="admin-primary-button" autofocus>Đã hiểu</button>
+    </form>
+</dialog>
+
+@section Scripts {
+    <script src="~/js/admin-group-search.js" asp-append-version="true"></script>
+}

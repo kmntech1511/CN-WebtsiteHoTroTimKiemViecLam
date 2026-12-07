@@ -1,0 +1,48 @@
+@model IReadOnlyList<WebTimViec.Models.Entities.NhomNganh>
+
+@if (Model.Count == 0)
+{
+    bool filtered = !string.IsNullOrEmpty(ViewData["TuKhoa"] as string) || ViewData["TrangThai"] is bool;
+    <tr>
+        <td colspan="5" class="admin-empty-cell">
+            @(filtered ? "Không tìm thấy nhóm ngành phù hợp." : "Chưa có nhóm ngành nào.")
+        </td>
+    </tr>
+}
+
+@foreach (var group in Model)
+{
+    int usageCount = group.NganhNghes.Count;
+    <tr data-group-row>
+        <td class="admin-table-name">@group.TenNhomNganh</td>
+        <td class="admin-group-description">@(string.IsNullOrWhiteSpace(group.MoTa) ? "Chưa có mô tả" : group.MoTa)</td>
+        <td class="admin-group-count">@usageCount</td>
+        <td>
+            <span class="admin-status @(group.TrangThai ? "active" : "inactive")">
+                @(group.TrangThai ? "Đang hoạt động" : "Đang ẩn")
+            </span>
+        </td>
+        <td>
+            <div class="admin-group-actions">
+                <a class="admin-action-link admin-group-edit" asp-action="Edit" asp-route-id="@group.MaNhomNganh">Sửa</a>
+                <form asp-action="ToggleStatus" asp-route-id="@group.MaNhomNganh" method="post">
+                    <button class="admin-action-button" type="submit">@(group.TrangThai ? "Ẩn" : "Hiện")</button>
+                </form>
+                @if (usageCount > 0)
+                {
+                    <form asp-action="Delete" asp-route-id="@group.MaNhomNganh" method="post"
+                          data-blocked-group-delete="@group.TenNhomNganh">
+                        <button class="admin-action-button danger" type="submit" aria-haspopup="dialog">Xóa</button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-action="Delete" asp-route-id="@group.MaNhomNganh" method="post"
+                          onsubmit="return confirm('Bạn có chắc muốn xóa nhóm ngành này không?');">
+                        <button class="admin-action-button danger" type="submit">Xóa</button>
+                    </form>
+                }
+            </div>
+        </td>
+    </tr>
+}

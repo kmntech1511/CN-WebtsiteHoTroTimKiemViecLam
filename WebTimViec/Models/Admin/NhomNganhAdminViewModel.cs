@@ -15,21 +15,20 @@ public class NhomNganhAdminViewModel
     [Display(Name = "Mô tả")]
     public string? MoTa { get; set; }
 
-    [StringLength(500)]
+    [Display(Name = "Ảnh đại diện nhóm ngành")]
+    public IFormFile? AnhTaiLen { get; set; }
+
+    [StringLength(255)]
     [Display(Name = "Ảnh kích thước nhỏ")]
     public string? HinhAnhSmall { get; set; }
 
-    [StringLength(500)]
+    [StringLength(255)]
     [Display(Name = "Ảnh kích thước vừa")]
     public string? HinhAnhMedium { get; set; }
 
-    [StringLength(500)]
+    [StringLength(255)]
     [Display(Name = "Ảnh kích thước lớn")]
     public string? HinhAnhLarge { get; set; }
-
-    [Range(0, int.MaxValue, ErrorMessage = "Thứ tự hiển thị không hợp lệ.")]
-    [Display(Name = "Thứ tự hiển thị")]
-    public int ThuTuHienThi { get; set; }
 
     [Display(Name = "Đang hoạt động")]
     public bool TrangThai { get; set; } = true;

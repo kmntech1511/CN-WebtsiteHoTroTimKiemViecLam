@@ -6,56 +6,14 @@
 }
 
 <div class="admin-page-heading">
-    <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
-    <h1>Sửa nhóm ngành</h1>
-    <p>Cập nhật thông tin và trạng thái nhóm ngành.</p>
+    <h1>@ViewData["Title"]</h1>
 </div>
 
-<section class="admin-panel admin-form-panel">
-    <form class="admin-nhomnganh-form" action="@Url.Action("Edit", "NhomNganh", new { area = "Admin" })" method="post">
-        @Html.AntiForgeryToken()
+<section class="admin-panel admin-form-panel admin-industry-panel">
+    <form class="admin-nhomnganh-form" asp-action="Edit" method="post" enctype="multipart/form-data">
         <input asp-for="MaNhomNganh" type="hidden" />
-        <div asp-validation-summary="ModelOnly" class="form-validation"></div>
+        <partial name="_Form" model="Model" />
 
-        <div class="admin-form-grid">
-            <div class="form-group admin-form-field-wide">
-                <label asp-for="TenNhomNganh"></label>
-                <input asp-for="TenNhomNganh" />
-                <span asp-validation-for="TenNhomNganh" class="field-validation-error"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="ThuTuHienThi"></label>
-                <input asp-for="ThuTuHienThi" type="number" min="0" />
-                <span asp-validation-for="ThuTuHienThi" class="field-validation-error"></span>
-            </div>
-
-            <div class="form-group admin-form-field-wide">
-                <label asp-for="MoTa"></label>
-                <textarea asp-for="MoTa" rows="4"></textarea>
-                <span asp-validation-for="MoTa" class="field-validation-error"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="HinhAnhSmall"></label>
-                <input asp-for="HinhAnhSmall" placeholder="Ví dụ: /images/it-small.jpg" />
-            </div>
-
-            <div class="form-group">
-                <label asp-for="HinhAnhMedium"></label>
-                <input asp-for="HinhAnhMedium" placeholder="Ví dụ: /images/it-medium.jpg" />
-            </div>
-
-            <div class="form-group admin-form-field-wide">
-                <label asp-for="HinhAnhLarge"></label>
-                <input asp-for="HinhAnhLarge" placeholder="Ví dụ: /images/it-large.jpg" />
-            </div>
-
-            <div class="form-group form-group-checkbox admin-form-field-wide">
-                <label asp-for="TrangThai">Hiển thị nhóm ngành trên hệ thống</label>
-                <input asp-for="TrangThai" />
-            </div>
-        </div>
         <div class="admin-form-actions">
             <a class="admin-secondary-button" asp-action="Index">Hủy</a>
             <button class="admin-primary-button" type="submit">Lưu thay đổi</button>
@@ -64,5 +22,5 @@
 </section>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/admin-group-image.js" asp-append-version="true"></script>
 }
