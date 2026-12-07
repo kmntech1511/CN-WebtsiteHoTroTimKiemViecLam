@@ -8,3 +8,24 @@
     background: #eff6ff;
     color: var(--primary);
 }
+
+.admin-stat-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.admin-stat-link:hover,
+.admin-stat-link:focus-visible {
+    border-color: var(--primary);
+    background: #f8fbff;
+}
+
+.admin-stat-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.admin-stat-card .admin-stat-secondary {
+    display: block;
+    margin-top: 3px;
+}

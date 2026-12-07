@@ -13,37 +13,38 @@
 </div>
 
 <div class="admin-stat-grid">
-    <div class="admin-stat-card">
-        <span class="admin-stat-icon blue">♙</span>
+    <a class="admin-stat-card admin-stat-link" asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index">
+        <span class="admin-stat-icon blue" aria-hidden="true">♙</span>
         <div>
             <strong>@Model.TongNguoiTimViec</strong>
             <small>Tài khoản người tìm việc</small>
         </div>
-    </div>
+    </a>
 
     <div class="admin-stat-card">
         <span class="admin-stat-icon green">▣</span>
         <div>
             <strong>@Model.TongHoSo</strong>
             <small>Tổng hồ sơ tìm việc</small>
+            <small class="admin-stat-secondary">@Model.HoSoCongKhai hồ sơ công khai</small>
         </div>
     </div>
 
-    <div class="admin-stat-card">
-        <span class="admin-stat-icon orange">⌂</span>
+    <a class="admin-stat-card admin-stat-link" asp-area="Admin" asp-controller="NhomNganh" asp-action="Index">
+        <span class="admin-stat-icon orange" aria-hidden="true">⌂</span>
         <div>
             <strong>@Model.TongNhomNganh</strong>
             <small>Tổng nhóm ngành</small>
         </div>
-    </div>
+    </a>
 
-    <div class="admin-stat-card">
-        <span class="admin-stat-icon purple">✦</span>
+    <a class="admin-stat-card admin-stat-link" asp-area="Admin" asp-controller="NganhNghe" asp-action="Index">
+        <span class="admin-stat-icon purple" aria-hidden="true">✦</span>
         <div>
             <strong>@Model.TongNganhNghe</strong>
             <small>Tổng ngành nghề</small>
         </div>
-    </div>
+    </a>
 </div>
 
 <section class="admin-panel">
