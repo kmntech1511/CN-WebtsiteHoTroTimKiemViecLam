@@ -10,7 +10,7 @@
     <p>Tạo kỹ năng mới cho người dùng lựa chọn trong hồ sơ.</p>
 </div>
 
-<section class="admin-panel admin-form-panel admin-skill-create-panel">
+<section class="admin-panel admin-form-panel admin-catalog-create-panel">
     <form class="admin-nhomnganh-form" asp-area="Admin" asp-controller="KyNang" asp-action="Create" method="post">
         <div asp-validation-summary="ModelOnly" class="form-validation"></div>
 
@@ -34,7 +34,7 @@
                 <span asp-validation-for="MoTa" class="field-validation-error"></span>
             </div>
 
-            <div class="form-group form-group-checkbox admin-form-field-wide admin-skill-visibility">
+            <div class="form-group form-group-checkbox admin-form-field-wide admin-catalog-visibility">
                 <input asp-for="TrangThai" aria-describedby="skill-visibility-help" />
                 <div>
                     <label asp-for="TrangThai">Cho phép người tìm việc chọn kỹ năng này</label>

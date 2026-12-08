@@ -13,14 +13,30 @@ namespace WebTimViec.Controllers.Admin;
 public class BangCapController(AppDbContext context) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index()
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Index(string? tuKhoa, bool? trangThai, bool ketQua, CancellationToken cancellationToken)
     {
-        var degrees = await context.BangCaps
-            .Include(x => x.CoBangCaps)
-            .OrderBy(x => x.TenBangCap)
-            .ToListAsync();
+        string? keyword = tuKhoa?.Trim();
+        var query = context.BangCaps.AsNoTracking();
+        if (!string.IsNullOrEmpty(keyword))
+        {
+            query = query.Where(degree => degree.TenBangCap.Contains(keyword));
+        }
 
-        return View(degrees);
+        if (trangThai.HasValue)
+        {
+            query = query.Where(degree => degree.TrangThai == trangThai.Value);
+        }
+
+        var degrees = await query
+            .OrderBy(x => x.TenBangCap)
+            .Select(x => new BangCapListItem(
+                x.MaBangCap, x.TenBangCap, x.CapDo, x.MoTa, x.CoBangCaps.Count, x.TrangThai))
+            .ToListAsync(cancellationToken);
+
+        ViewData["TuKhoa"] = keyword;
+        ViewData["TrangThai"] = trangThai;
+        return ketQua ? PartialView("_DegreeRows", degrees) : View(degrees);
     }
 
     [HttpGet]
@@ -33,7 +49,7 @@ public class BangCapController(AppDbContext context) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(BangCapAdminViewModel model)
     {
-        if (await context.BangCaps.AnyAsync(x => x.TenBangCap == model.TenBangCap.Trim()))
+        if (ModelState.IsValid && await context.BangCaps.AnyAsync(x => x.TenBangCap == model.TenBangCap.Trim()))
         {
             ModelState.AddModelError(nameof(model.TenBangCap), "Tên bằng cấp đã tồn tại.");
         }

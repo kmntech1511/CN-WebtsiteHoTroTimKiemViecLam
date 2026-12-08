@@ -15,7 +15,7 @@
     int usageCount = skill.SoHoSo;
     <tr data-catalog-row>
         <td class="admin-table-name">@skill.TenKyNang</td>
-        <td class="admin-skill-type">
+        <td class="admin-catalog-nowrap">
             @(string.IsNullOrWhiteSpace(skill.LoaiKyNang) ? "Chưa phân loại" : skill.LoaiKyNang)
         </td>
         <td class="admin-group-description">@(string.IsNullOrWhiteSpace(skill.MoTa) ? "Chưa có mô tả" : skill.MoTa)</td>

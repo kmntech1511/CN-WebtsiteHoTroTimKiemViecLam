@@ -6,43 +6,45 @@
 }
 
 <div class="admin-page-heading">
-    <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
     <h1>Thêm bằng cấp</h1>
     <p>Tạo bằng cấp mới cho người dùng lựa chọn trong hồ sơ.</p>
 </div>
 
-<section class="admin-panel admin-form-panel">
-    <form class="admin-nhomnganh-form" action="@Url.Action("Create", "BangCap", new { area = "Admin" })" method="post">
-        @Html.AntiForgeryToken()
+<section class="admin-panel admin-form-panel admin-catalog-create-panel">
+    <form class="admin-nhomnganh-form" asp-area="Admin" asp-controller="BangCap" asp-action="Create" method="post">
         <div asp-validation-summary="ModelOnly" class="form-validation"></div>
 
         <div class="admin-form-grid">
-            <div class="form-group admin-form-field-wide">
-                <label asp-for="TenBangCap"></label>
-                <input asp-for="TenBangCap" />
+            <div class="form-group">
+                <label asp-for="TenBangCap">Tên bằng cấp (bắt buộc)</label>
+                <input asp-for="TenBangCap" placeholder="Ví dụ: Thạc sĩ" required maxlength="150" />
                 <span asp-validation-for="TenBangCap" class="field-validation-error"></span>
             </div>
 
-            <div class="form-group admin-form-field-wide">
+            <div class="form-group">
                 <label asp-for="CapDo"></label>
-                <input asp-for="CapDo" placeholder="Ví dụ: Đại học, Cao đẳng" />
+                <input asp-for="CapDo" placeholder="Ví dụ: Sau đại học" maxlength="100" />
                 <span asp-validation-for="CapDo" class="field-validation-error"></span>
             </div>
 
             <div class="form-group admin-form-field-wide">
                 <label asp-for="MoTa"></label>
-                <textarea asp-for="MoTa" rows="4"></textarea>
+                <textarea asp-for="MoTa" rows="3" maxlength="500"
+                          placeholder="Ví dụ: Bằng thạc sĩ cấp sau chương trình đào tạo sau đại học."></textarea>
                 <span asp-validation-for="MoTa" class="field-validation-error"></span>
             </div>
 
-            <div class="form-group form-group-checkbox admin-form-field-wide">
-                <label asp-for="TrangThai">Hiển thị bằng cấp trên hệ thống</label>
-                <input asp-for="TrangThai" />
+            <div class="form-group form-group-checkbox admin-form-field-wide admin-catalog-visibility">
+                <input asp-for="TrangThai" aria-describedby="degree-visibility-help" />
+                <div>
+                    <label asp-for="TrangThai">Cho phép người tìm việc chọn bằng cấp này</label>
+                    <p id="degree-visibility-help">Bỏ chọn nếu bạn muốn lưu bằng cấp và hiển thị sau.</p>
+                </div>
             </div>
         </div>
 
         <div class="admin-form-actions">
-            <a class="admin-secondary-button" href="@Url.Action("Index", "BangCap", new { area = "Admin" })">Hủy</a>
+            <a class="admin-secondary-button" asp-area="Admin" asp-controller="BangCap" asp-action="Index">Hủy</a>
             <button class="admin-primary-button" type="submit">Lưu bằng cấp</button>
         </div>
     </form>
