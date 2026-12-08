@@ -13,7 +13,7 @@
 @foreach (var group in Model)
 {
     int usageCount = group.NganhNghes.Count;
-    <tr data-group-row>
+    <tr data-catalog-row>
         <td class="admin-table-name">@group.TenNhomNganh</td>
         <td class="admin-group-description">@(string.IsNullOrWhiteSpace(group.MoTa) ? "Chưa có mô tả" : group.MoTa)</td>
         <td class="admin-group-count">@usageCount</td>
@@ -31,7 +31,7 @@
                 @if (usageCount > 0)
                 {
                     <form asp-action="Delete" asp-route-id="@group.MaNhomNganh" method="post"
-                          data-blocked-group-delete="@group.TenNhomNganh">
+                          data-blocked-catalog-delete="@group.TenNhomNganh">
                         <button class="admin-action-button danger" type="submit" aria-haspopup="dialog">Xóa</button>
                     </form>
                 }

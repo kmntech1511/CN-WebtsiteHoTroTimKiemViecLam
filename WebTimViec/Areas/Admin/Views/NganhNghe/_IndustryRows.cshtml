@@ -1,0 +1,49 @@
+@model IReadOnlyList<WebTimViec.Models.Admin.NganhNgheListItem>
+
+@if (Model.Count == 0)
+{
+    bool filtered = !string.IsNullOrEmpty(ViewData["TuKhoa"] as string) || ViewData["TrangThai"] is bool;
+    <tr>
+        <td colspan="6" class="admin-empty-cell">
+            @(filtered ? "Không tìm thấy ngành nghề phù hợp." : "Chưa có ngành nghề nào.")
+        </td>
+    </tr>
+}
+
+@foreach (var industry in Model)
+{
+    int usageCount = industry.SoHoSo;
+    <tr data-catalog-row>
+        <td class="admin-table-name">@industry.TenNganh</td>
+        <td>@industry.TenNhomNganh</td>
+        <td class="admin-group-description">@(string.IsNullOrWhiteSpace(industry.MoTa) ? "Chưa có mô tả" : industry.MoTa)</td>
+        <td class="admin-group-count">@usageCount</td>
+        <td>
+            <span class="admin-status @(industry.TrangThai ? "active" : "inactive")">
+                @(industry.TrangThai ? "Đang hoạt động" : "Đang ẩn")
+            </span>
+        </td>
+        <td>
+            <div class="admin-group-actions">
+                <a class="admin-action-link admin-group-edit" asp-action="Edit" asp-route-id="@industry.MaNganh">Sửa</a>
+                <form asp-action="ToggleStatus" asp-route-id="@industry.MaNganh" method="post">
+                    <button class="admin-action-button" type="submit">@(industry.TrangThai ? "Ẩn" : "Hiện")</button>
+                </form>
+                @if (usageCount > 0)
+                {
+                    <form asp-action="Delete" asp-route-id="@industry.MaNganh" method="post"
+                          data-blocked-catalog-delete="@industry.TenNganh">
+                        <button class="admin-action-button danger" type="submit" aria-haspopup="dialog">Xóa</button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-action="Delete" asp-route-id="@industry.MaNganh" method="post"
+                          onsubmit="return confirm('Bạn có chắc muốn xóa ngành nghề này không?');">
+                        <button class="admin-action-button danger" type="submit">Xóa</button>
+                    </form>
+                }
+            </div>
+        </td>
+    </tr>
+}

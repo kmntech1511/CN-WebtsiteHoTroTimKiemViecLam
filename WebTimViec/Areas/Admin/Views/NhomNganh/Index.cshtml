@@ -26,7 +26,7 @@
 }
 
 <form asp-area="Admin" asp-controller="NhomNganh" asp-action="Index" method="get" role="search"
-      aria-label="Tìm nhóm ngành" class="admin-filter-form admin-filter-panel" data-group-search>
+      aria-label="Tìm nhóm ngành" class="admin-filter-form admin-filter-panel" data-catalog-search="nhóm ngành">
     <div class="admin-filter-field">
         <label for="tuKhoa">Tìm theo tên nhóm ngành</label>
         <input id="tuKhoa" name="tuKhoa" type="search" value="@keyword" placeholder="Nhập tên nhóm ngành" />
@@ -47,10 +47,10 @@
         </svg>
         Tìm kiếm
     </button>
-    <a class="admin-secondary-button" asp-area="Admin" asp-controller="NhomNganh" asp-action="Index" data-group-reset>Xóa bộ lọc</a>
+    <a class="admin-secondary-button" asp-area="Admin" asp-controller="NhomNganh" asp-action="Index" data-catalog-reset>Xóa bộ lọc</a>
 </form>
 
-<p class="admin-group-result-count" role="status" data-group-count>@Model.Count nhóm ngành</p>
+<p class="admin-group-result-count" role="status" data-catalog-count>@Model.Count nhóm ngành</p>
 
 <section class="admin-panel admin-table-panel admin-group-panel">
     <div class="admin-table-wrapper">
@@ -64,18 +64,18 @@
                     <th scope="col">Thao tác</th>
                 </tr>
             </thead>
-            <tbody data-group-results>
+            <tbody data-catalog-results>
                 <partial name="_GroupRows" model="Model" />
             </tbody>
         </table>
     </div>
 </section>
 
-<dialog class="admin-group-dialog" data-group-delete-dialog
+<dialog class="admin-group-dialog" data-catalog-delete-dialog
         aria-labelledby="group-delete-title" aria-describedby="group-delete-description">
     <h2 id="group-delete-title">Chưa thể xóa nhóm ngành</h2>
     <p id="group-delete-description">
-        Nhóm <strong data-blocked-group-name></strong> vẫn còn ngành nghề.
+        Nhóm <strong data-blocked-catalog-name></strong> vẫn còn ngành nghề.
         Bạn có thể ẩn nhóm hoặc chuyển các ngành nghề sang nhóm khác trước khi xóa.
     </p>
     <form method="dialog">
@@ -84,5 +84,5 @@
 </dialog>
 
 @section Scripts {
-    <script src="~/js/admin-group-search.js" asp-append-version="true"></script>
+    <script src="~/js/admin-catalog-search.js" asp-append-version="true"></script>
 }

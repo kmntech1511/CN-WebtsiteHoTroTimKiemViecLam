@@ -1,69 +1,89 @@
-@model IEnumerable<WebTimViec.Models.Entities.NganhNghe>
+@model IReadOnlyList<WebTimViec.Models.Admin.NganhNgheListItem>
 
-    @{
-        Layout = "_AdminLayout";
-        ViewData["Title"] = "Ngành nghề";
-    }
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Ngành nghề";
+    string? keyword = ViewData["TuKhoa"] as string;
+    bool? trangThai = ViewData["TrangThai"] as bool?;
+}
 
-    <div class="admin-page-heading admin-heading-row">
-        <div>
-            <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
-            <h1>Ngành nghề</h1>
-            <p>Quản lý các ngành nghề thuộc từng nhóm ngành.</p>
-        </div>
-        <a class="admin-primary-button" href="@Url.Action("Create", "NganhNghe", new { area = "Admin" })">+ Thêm ngành nghề</a>
+<div class="admin-page-heading admin-heading-row">
+    <div>
+        <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+        <h1>Ngành nghề</h1>
+        <p>Quản lý các ngành nghề thuộc từng nhóm ngành.</p>
     </div>
+    <a class="admin-primary-button" asp-action="Create">+ Thêm ngành nghề</a>
+</div>
 
-    @if (TempData["SuccessMessage"] is string message)
-    {
+@if (TempData["SuccessMessage"] is string message)
+{
     <div class="admin-alert success">@message</div>
 }
-
 @if (TempData["ErrorMessage"] is string errorMessage)
 {
-<div class="admin-alert error">@errorMessage</div>
+    <div class="admin-alert error">@errorMessage</div>
 }
 
-<section class="admin-panel admin-table-panel">
+<form asp-area="Admin" asp-controller="NganhNghe" asp-action="Index" method="get" role="search"
+      aria-label="Tìm ngành nghề" class="admin-filter-form admin-filter-panel" data-catalog-search="ngành nghề">
+    <div class="admin-filter-field">
+        <label for="tuKhoa">Tìm theo tên ngành nghề</label>
+        <input id="tuKhoa" name="tuKhoa" type="search" value="@keyword" placeholder="Nhập tên ngành nghề" />
+    </div>
+    <div class="admin-filter-field">
+        <label for="trangThai">Trạng thái</label>
+        <select id="trangThai" name="trangThai">
+            <option value="">Tất cả</option>
+            <option value="true" selected="@(trangThai == true)">Đang hoạt động</option>
+            <option value="false" selected="@(trangThai == false)">Đang ẩn</option>
+        </select>
+    </div>
+    <button class="admin-primary-button admin-search-button" type="submit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 4 4" />
+        </svg>
+        Tìm kiếm
+    </button>
+    <a class="admin-secondary-button" asp-area="Admin" asp-controller="NganhNghe" asp-action="Index" data-catalog-reset>Xóa bộ lọc</a>
+</form>
+
+<p class="admin-group-result-count" role="status" data-catalog-count>@Model.Count ngành nghề</p>
+
+<section class="admin-panel admin-table-panel admin-group-panel">
     <div class="admin-table-wrapper">
-        <table class="admin-table">
+        <table class="admin-table admin-group-table">
             <thead>
                 <tr>
-                    <th>Tên ngành nghề</th>
-                    <th>Nhóm ngành</th>
-                    <th>Mô tả</th>
-                    <th>Hồ sơ sử dụng</th>
-                    <th>Trạng thái</th>
-                    <th class="admin-table-actions">Thao tác</th>
+                    <th scope="col">Tên ngành nghề</th>
+                    <th scope="col">Nhóm ngành</th>
+                    <th scope="col">Mô tả</th>
+                    <th scope="col" class="admin-group-count">Hồ sơ sử dụng</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Thao tác</th>
                 </tr>
             </thead>
-            <tbody>
-                @foreach (var industry in Model)
-                {
-                <tr>
-                    <td class="admin-table-name">@industry.TenNganh</td>
-                    <td>@industry.MaNhomNganhNavigation.TenNhomNganh</td>
-                    <td>@(string.IsNullOrWhiteSpace(industry.MoTa) ? "Chưa có mô tả" : industry.MoTa)</td>
-                    <td>@industry.MaHoSos.Count</td>
-                    <td>
-                        <span class="admin-status @(industry.TrangThai ? "active" : "inactive")">
-                            @(industry.TrangThai ? "Đang hoạt động" : "Đang ẩn")
-                        </span>
-                    </td>
-                    <td class="admin-table-actions">
-                        <a class="admin-action-link" href="@Url.Action("Edit", "NganhNghe", new { area = "Admin", id = industry.MaNganh })">Sửa</a>
-                        <form action="@Url.Action("ToggleStatus", "NganhNghe", new { area = "Admin", id = industry.MaNganh })" method="post" class="admin-inline-form">
-                            @Html.AntiForgeryToken()
-                            <button class="admin-action-button" type="submit">@(industry.TrangThai ? "Ẩn" : "Hiện")</button>
-                        </form>
-                        <form action="@Url.Action("Delete", "NganhNghe", new { area = "Admin", id = industry.MaNganh })" method="post" class="admin-inline-form" onsubmit="return confirm('Bạn có chắc muốn xóa ngành nghề này không?');">
-                            @Html.AntiForgeryToken()
-                            <button class="admin-action-button danger" type="submit">Xóa</button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
+            <tbody data-catalog-results>
+                <partial name="_IndustryRows" model="Model" />
+            </tbody>
+        </table>
+    </div>
 </section>
+
+<dialog class="admin-group-dialog" data-catalog-delete-dialog
+        aria-labelledby="group-delete-title" aria-describedby="group-delete-description">
+    <h2 id="group-delete-title">Chưa thể xóa ngành nghề</h2>
+    <p id="group-delete-description">
+        Ngành nghề <strong data-blocked-catalog-name></strong> đang được dùng trong hồ sơ.
+        Bạn có thể ẩn ngành nghề để ngừng hiển thị trong danh sách lựa chọn.
+    </p>
+    <form method="dialog">
+        <button class="admin-primary-button" autofocus>Đã hiểu</button>
+    </form>
+</dialog>
+
+@section Scripts {
+    <script src="~/js/admin-catalog-search.js" asp-append-version="true"></script>
+}

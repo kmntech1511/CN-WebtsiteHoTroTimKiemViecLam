@@ -14,16 +14,32 @@ namespace WebTimViec.Controllers.Admin;
 public class NganhNgheController(AppDbContext context, IWebHostEnvironment environment) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index()
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Index(string? tuKhoa, bool? trangThai, bool ketQua, CancellationToken cancellationToken)
     {
-        var industries = await context.NganhNghes
-            .Include(x => x.MaNhomNganhNavigation)
-            .Include(x => x.MaHoSos)
+        string? keyword = tuKhoa?.Trim();
+        var query = context.NganhNghes.AsNoTracking();
+        if (!string.IsNullOrEmpty(keyword))
+        {
+            query = query.Where(industry => industry.TenNganh.Contains(keyword));
+        }
+
+        if (trangThai.HasValue)
+        {
+            query = query.Where(industry => industry.TrangThai == trangThai.Value);
+        }
+
+        var industries = await query
             .OrderBy(x => x.MaNhomNganhNavigation.TenNhomNganh)
             .ThenBy(x => x.TenNganh)
-            .ToListAsync();
+            .Select(x => new NganhNgheListItem(
+                x.MaNganh, x.TenNganh, x.MaNhomNganhNavigation.TenNhomNganh,
+                x.MoTa, x.MaHoSos.Count, x.TrangThai))
+            .ToListAsync(cancellationToken);
 
-        return View(industries);
+        ViewData["TuKhoa"] = keyword;
+        ViewData["TrangThai"] = trangThai;
+        return ketQua ? PartialView("_IndustryRows", industries) : View(industries);
     }
 
     [HttpGet]

@@ -1,19 +1,19 @@
-const form = document.querySelector('[data-group-search]');
-const results = document.querySelector('[data-group-results]');
-const count = document.querySelector('[data-group-count]');
+const form = document.querySelector('[data-catalog-search]');
+const results = document.querySelector('[data-catalog-results]');
+const count = document.querySelector('[data-catalog-count]');
 const keyword = form.elements.tuKhoa;
 const status = form.elements.trangThai;
-const deleteDialog = document.querySelector('[data-group-delete-dialog]');
+const deleteDialog = document.querySelector('[data-catalog-delete-dialog]');
 let timer;
 let currentRequest;
 
 function scheduleSearch(delay) {
     clearTimeout(timer);
     currentRequest?.abort();
-    timer = setTimeout(loadGroups, delay);
+    timer = setTimeout(loadCatalog, delay);
 }
 
-async function loadGroups() {
+async function loadCatalog() {
     const request = new AbortController();
     currentRequest = request;
     const url = new URL(form.action);
@@ -38,7 +38,7 @@ async function loadGroups() {
         }
 
         results.innerHTML = html;
-        count.textContent = `${results.querySelectorAll('[data-group-row]').length} nhóm ngành`;
+        count.textContent = `${results.querySelectorAll('[data-catalog-row]').length} ${form.dataset.catalogSearch}`;
         history.replaceState(history.state, '', url);
     } catch {
         if (!request.signal.aborted) {
@@ -58,7 +58,7 @@ form.addEventListener('submit', (event) => {
     event.preventDefault();
     scheduleSearch(0);
 });
-form.querySelector('[data-group-reset]').addEventListener('click', (event) => {
+form.querySelector('[data-catalog-reset]').addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
         return;
     }
@@ -70,12 +70,12 @@ form.querySelector('[data-group-reset]').addEventListener('click', (event) => {
 });
 
 results.addEventListener('submit', (event) => {
-    const groupName = event.target.dataset.blockedGroupDelete;
-    if (groupName === undefined || typeof deleteDialog?.showModal !== 'function') {
+    const itemName = event.target.dataset.blockedCatalogDelete;
+    if (itemName === undefined || typeof deleteDialog?.showModal !== 'function') {
         return;
     }
 
     event.preventDefault();
-    deleteDialog.querySelector('[data-blocked-group-name]').textContent = groupName;
+    deleteDialog.querySelector('[data-blocked-catalog-name]').textContent = itemName;
     deleteDialog.showModal();
 });
