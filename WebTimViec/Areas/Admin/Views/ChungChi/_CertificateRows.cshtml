@@ -1,0 +1,51 @@
+@model IReadOnlyList<WebTimViec.Models.Admin.ChungChiListItem>
+
+@if (Model.Count == 0)
+{
+    bool filtered = !string.IsNullOrEmpty(ViewData["TuKhoa"] as string) || ViewData["TrangThai"] is bool;
+    <tr>
+        <td colspan="6" class="admin-empty-cell">
+            @(filtered ? "Không tìm thấy chứng chỉ phù hợp." : "Chưa có chứng chỉ nào.")
+        </td>
+    </tr>
+}
+
+@foreach (var certificate in Model)
+{
+    int usageCount = certificate.SoHoSo;
+    <tr data-catalog-row>
+        <td class="admin-table-name">@certificate.TenChungChi</td>
+        <td class="admin-catalog-nowrap">
+            @(string.IsNullOrWhiteSpace(certificate.LoaiChungChi) ? "Chưa phân loại" : certificate.LoaiChungChi)
+        </td>
+        <td class="admin-group-description">@(string.IsNullOrWhiteSpace(certificate.MoTa) ? "Chưa có mô tả" : certificate.MoTa)</td>
+        <td class="admin-group-count">@usageCount</td>
+        <td>
+            <span class="admin-status @(certificate.TrangThai ? "active" : "inactive")">
+                @(certificate.TrangThai ? "Đang hoạt động" : "Đang ẩn")
+            </span>
+        </td>
+        <td>
+            <div class="admin-group-actions">
+                <a class="admin-action-link admin-group-edit" asp-action="Edit" asp-route-id="@certificate.MaChungChi">Sửa</a>
+                <form asp-action="ToggleStatus" asp-route-id="@certificate.MaChungChi" method="post">
+                    <button class="admin-action-button" type="submit">@(certificate.TrangThai ? "Ẩn" : "Hiện")</button>
+                </form>
+                @if (usageCount > 0)
+                {
+                    <form asp-action="Delete" asp-route-id="@certificate.MaChungChi" method="post"
+                          data-blocked-catalog-delete="@certificate.TenChungChi">
+                        <button class="admin-action-button danger" type="submit" aria-haspopup="dialog">Xóa</button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-action="Delete" asp-route-id="@certificate.MaChungChi" method="post"
+                          onsubmit="return confirm('Bạn có chắc muốn xóa chứng chỉ này không?');">
+                        <button class="admin-action-button danger" type="submit">Xóa</button>
+                    </form>
+                }
+            </div>
+        </td>
+    </tr>
+}

@@ -13,14 +13,30 @@ namespace WebTimViec.Controllers.Admin;
 public class ChungChiController(AppDbContext context) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index()
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Index(string? tuKhoa, bool? trangThai, bool ketQua, CancellationToken cancellationToken)
     {
-        var certificates = await context.ChungChis
-            .Include(x => x.DatChungChis)
-            .OrderBy(x => x.TenChungChi)
-            .ToListAsync();
+        string? keyword = tuKhoa?.Trim();
+        var query = context.ChungChis.AsNoTracking();
+        if (!string.IsNullOrEmpty(keyword))
+        {
+            query = query.Where(certificate => certificate.TenChungChi.Contains(keyword));
+        }
 
-        return View(certificates);
+        if (trangThai.HasValue)
+        {
+            query = query.Where(certificate => certificate.TrangThai == trangThai.Value);
+        }
+
+        var certificates = await query
+            .OrderBy(x => x.TenChungChi)
+            .Select(x => new ChungChiListItem(
+                x.MaChungChi, x.TenChungChi, x.LoaiChungChi, x.MoTa, x.DatChungChis.Count, x.TrangThai))
+            .ToListAsync(cancellationToken);
+
+        ViewData["TuKhoa"] = keyword;
+        ViewData["TrangThai"] = trangThai;
+        return ketQua ? PartialView("_CertificateRows", certificates) : View(certificates);
     }
 
     [HttpGet]
@@ -30,7 +46,7 @@ public class ChungChiController(AppDbContext context) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(ChungChiAdminViewModel model)
     {
-        if (await context.ChungChis.AnyAsync(x => x.TenChungChi == model.TenChungChi.Trim()))
+        if (ModelState.IsValid && await context.ChungChis.AnyAsync(x => x.TenChungChi == model.TenChungChi.Trim()))
         {
             ModelState.AddModelError(nameof(model.TenChungChi), "Tên chứng chỉ đã tồn tại.");
         }
