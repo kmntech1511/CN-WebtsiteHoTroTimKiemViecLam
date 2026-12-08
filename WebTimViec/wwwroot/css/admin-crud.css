@@ -134,7 +134,8 @@
 }
 
 .admin-group-table .admin-group-count,
-.admin-group-table .admin-status {
+.admin-group-table .admin-status,
+.admin-group-table .admin-skill-type {
     white-space: nowrap;
 }
 
@@ -499,4 +500,29 @@
 
 .admin-industry-image-links .admin-form-grid {
     margin-top: 12px;
+}
+
+.admin-form-panel.admin-skill-create-panel {
+    max-width: none;
+}
+
+.admin-skill-create-panel .admin-skill-visibility {
+    align-items: flex-start;
+    background: #f5f8fc;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+.admin-skill-visibility p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 4px 0 0;
+}
+
+.admin-skill-create-panel .admin-form-actions {
+    border-top: 1px solid var(--line);
+    justify-content: flex-end;
+    margin-top: 20px;
+    padding-top: 16px;
 }

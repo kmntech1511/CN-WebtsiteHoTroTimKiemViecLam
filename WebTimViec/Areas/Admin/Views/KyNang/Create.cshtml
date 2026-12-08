@@ -6,43 +6,45 @@
 }
 
 <div class="admin-page-heading">
-    <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
     <h1>Thêm kỹ năng</h1>
     <p>Tạo kỹ năng mới cho người dùng lựa chọn trong hồ sơ.</p>
 </div>
 
-<section class="admin-panel admin-form-panel">
-    <form class="admin-nhomnganh-form" action="@Url.Action("Create", "KyNang", new { area = "Admin" })" method="post">
-        @Html.AntiForgeryToken()
+<section class="admin-panel admin-form-panel admin-skill-create-panel">
+    <form class="admin-nhomnganh-form" asp-area="Admin" asp-controller="KyNang" asp-action="Create" method="post">
         <div asp-validation-summary="ModelOnly" class="form-validation"></div>
 
         <div class="admin-form-grid">
-            <div class="form-group admin-form-field-wide">
-                <label asp-for="TenKyNang"></label>
-                <input asp-for="TenKyNang" />
+            <div class="form-group">
+                <label asp-for="TenKyNang">Tên kỹ năng (bắt buộc)</label>
+                <input asp-for="TenKyNang" placeholder="Ví dụ: SQL Server" required maxlength="100" />
                 <span asp-validation-for="TenKyNang" class="field-validation-error"></span>
             </div>
 
-            <div class="form-group admin-form-field-wide">
+            <div class="form-group">
                 <label asp-for="LoaiKyNang"></label>
-                <input asp-for="LoaiKyNang" placeholder="Ví dụ: Kỹ năng chuyên môn" />
+                <input asp-for="LoaiKyNang" placeholder="Ví dụ: Cơ sở dữ liệu" maxlength="100" />
                 <span asp-validation-for="LoaiKyNang" class="field-validation-error"></span>
             </div>
 
             <div class="form-group admin-form-field-wide">
                 <label asp-for="MoTa"></label>
-                <textarea asp-for="MoTa" rows="4"></textarea>
+                <textarea asp-for="MoTa" rows="3" maxlength="500"
+                          placeholder="Ví dụ: Truy vấn dữ liệu và thiết kế cơ sở dữ liệu."></textarea>
                 <span asp-validation-for="MoTa" class="field-validation-error"></span>
             </div>
 
-            <div class="form-group form-group-checkbox admin-form-field-wide">
-                <label asp-for="TrangThai">Hiển thị kỹ năng trên hệ thống</label>
-                <input asp-for="TrangThai" />
+            <div class="form-group form-group-checkbox admin-form-field-wide admin-skill-visibility">
+                <input asp-for="TrangThai" aria-describedby="skill-visibility-help" />
+                <div>
+                    <label asp-for="TrangThai">Cho phép người tìm việc chọn kỹ năng này</label>
+                    <p id="skill-visibility-help">Bỏ chọn nếu bạn muốn lưu kỹ năng và hiển thị sau.</p>
+                </div>
             </div>
         </div>
 
         <div class="admin-form-actions">
-            <a class="admin-secondary-button" href="@Url.Action("Index", "KyNang", new { area = "Admin" })">Hủy</a>
+            <a class="admin-secondary-button" asp-area="Admin" asp-controller="KyNang" asp-action="Index">Hủy</a>
             <button class="admin-primary-button" type="submit">Lưu kỹ năng</button>
         </div>
     </form>

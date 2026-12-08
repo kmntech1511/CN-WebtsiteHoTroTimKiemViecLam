@@ -13,14 +13,30 @@ namespace WebTimViec.Controllers.Admin;
 public class KyNangController(AppDbContext context) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index()
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Index(string? tuKhoa, bool? trangThai, bool ketQua, CancellationToken cancellationToken)
     {
-        var skills = await context.KyNangs
-            .Include(x => x.CoKyNangs)
-            .OrderBy(x => x.TenKyNang)
-            .ToListAsync();
+        string? keyword = tuKhoa?.Trim();
+        var query = context.KyNangs.AsNoTracking();
+        if (!string.IsNullOrEmpty(keyword))
+        {
+            query = query.Where(skill => skill.TenKyNang.Contains(keyword));
+        }
 
-        return View(skills);
+        if (trangThai.HasValue)
+        {
+            query = query.Where(skill => skill.TrangThai == trangThai.Value);
+        }
+
+        var skills = await query
+            .OrderBy(x => x.TenKyNang)
+            .Select(x => new KyNangListItem(
+                x.MaKyNang, x.TenKyNang, x.LoaiKyNang, x.MoTa, x.CoKyNangs.Count, x.TrangThai))
+            .ToListAsync(cancellationToken);
+
+        ViewData["TuKhoa"] = keyword;
+        ViewData["TrangThai"] = trangThai;
+        return ketQua ? PartialView("_SkillRows", skills) : View(skills);
     }
 
     [HttpGet]
@@ -33,7 +49,7 @@ public class KyNangController(AppDbContext context) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(KyNangAdminViewModel model)
     {
-        if (await context.KyNangs.AnyAsync(x => x.TenKyNang == model.TenKyNang.Trim()))
+        if (ModelState.IsValid && await context.KyNangs.AnyAsync(x => x.TenKyNang == model.TenKyNang.Trim()))
         {
             ModelState.AddModelError(nameof(model.TenKyNang), "Tên kỹ năng đã tồn tại.");
         }
