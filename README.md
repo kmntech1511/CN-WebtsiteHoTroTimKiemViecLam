@@ -1,1 +1,77 @@
-# CN-WebtsiteHoTroTimKiemViecLam 
+# ProfileViet
+
+ProfileViet là đồ án chuyên ngành xây dựng website hỗ trợ người lao động tạo, quản lý và chia sẻ hồ sơ tìm việc. Khách truy cập có thể khám phá các hồ sơ đã công khai và lọc theo nhóm ngành.
+
+## Tính năng
+
+| Đối tượng | Tính năng |
+| --- | --- |
+| Khách truy cập | Xem hồ sơ công khai, lọc theo nhóm ngành và duyệt kết quả theo trang. |
+| Người tìm việc | Đăng ký, đăng nhập, cập nhật thông tin cá nhân và ảnh đại diện. Tạo hồ sơ với kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề mong muốn. Chọn công khai bản cơ bản hoặc đầy đủ, chia sẻ liên kết và thu hồi công khai. |
+| Quản trị viên | Quản lý nhóm ngành, ngành nghề, kỹ năng, bằng cấp và chứng chỉ. Tìm kiếm và lọc danh mục theo trạng thái. Quản lý trạng thái tài khoản người tìm việc và xem báo cáo thống kê theo tháng, năm và nhóm ngành. |
+
+## Công nghệ
+
+- ASP.NET Core MVC trên .NET 10, C# và Razor.
+- Entity Framework Core và SQL Server.
+- HTML, CSS và JavaScript thuần. Giao diện tiếng Việt dùng font Be Vietnam Pro.
+
+## Chạy trên máy cá nhân
+
+### 1. Chuẩn bị
+
+Cài **.NET 10 SDK** và **SQL Server**. Có thể dùng SQL Server Management Studio (SSMS) để chạy script.
+
+```powershell
+git clone https://github.com/kmntech1511/CN-WebtsiteHoTroTimKiemViecLam.git
+cd CN-WebtsiteHoTroTimKiemViecLam
+```
+
+### 2. Tạo cơ sở dữ liệu
+
+Chạy [database/WebTimViecDB.sql](database/WebTimViecDB.sql) trên SQL Server. Script tạo cơ sở dữ liệu `WebTimViecDB`, các bảng, vai trò và dữ liệu danh mục mẫu. Dùng script cho cơ sở dữ liệu mới vì các lệnh tạo bảng sẽ báo lỗi khi bảng đã tồn tại.
+
+### 3. Cấu hình và khởi động
+
+Từ thư mục gốc, chạy các lệnh sau trong PowerShell. Ví dụ dùng xác thực Windows và SQL Server mặc định trên máy. Nếu SSMS kết nối tới một instance khác, thay giá trị `Server=localhost` bằng tên server hoặc instance đang dùng trong SSMS.
+
+```powershell
+cd WebTimViec
+$env:ConnectionStrings__DefaultConnection = 'Server=localhost;Database=WebTimViecDB;Trusted_Connection=True;TrustServerCertificate=True'
+dotnet run --launch-profile http
+```
+
+Mở [http://localhost:5262](http://localhost:5262). Biến môi trường trên ghi đè `ConnectionStrings:DefaultConnection` cho phiên PowerShell hiện tại. Khi mở terminal mới, đặt lại biến trước khi chạy. Để kiểm tra biên dịch riêng, dùng `dotnet build` trong thư mục `WebTimViec`.
+
+### 4. Thiết lập tài khoản quản trị để chạy thử
+
+Đăng ký một tài khoản dùng cho quản trị trên website. Sau đó chạy đoạn SQL dưới đây trên **cơ sở dữ liệu cục bộ** và thay `ten_dang_nhap_admin` bằng tên đăng nhập đã tạo.
+
+```sql
+USE WebTimViecDB;
+
+UPDATE nguoiDung
+SET MaVaiTro = vaiTro.MaVaiTro
+FROM dbo.NguoiDung AS nguoiDung
+CROSS JOIN dbo.VaiTro AS vaiTro
+WHERE nguoiDung.TenDangNhap = N'ten_dang_nhap_admin'
+  AND vaiTro.TenVaiTro = N'QuanTri';
+```
+
+Đăng xuất rồi đăng nhập lại bằng tài khoản này để vào trang quản trị. Khi đã đăng nhập, bạn cũng có thể mở [trang tổng quan quản trị](http://localhost:5262/Admin/Dashboard/Index).
+
+## Cấu trúc thư mục
+
+```text
+database/                Script khởi tạo SQL Server
+WebTimViec/
+├── Areas/Admin/         Razor view cho khu vực quản trị
+├── Controllers/         Luồng xử lý của website và khu vực quản trị
+├── Data/                AppDbContext và cấu hình ánh xạ EF Core
+├── Models/              Thực thể dữ liệu và view model
+├── Services/            Xử lý mật khẩu và xác thực ảnh tải lên
+├── Views/               Razor view và layout dùng chung
+└── wwwroot/             CSS, JavaScript, hình ảnh giao diện và ảnh tải lên
+```
+
+Ảnh đại diện và ảnh danh mục do người dùng tải lên được lưu trong `WebTimViec/wwwroot/uploads/`. Các thư mục tải lên được Git bỏ qua, vì vậy khi chuyển dữ liệu sang máy khác cần sao chép ảnh cùng với cơ sở dữ liệu nếu muốn giữ các ảnh đã tải.
