@@ -1,20 +1,34 @@
-# ProfileViet
+<p align="center">
+  <img src="WebTimViec/wwwroot/images/branding/logo-icon-512.png" width="72" height="72" alt="" />
+</p>
 
-ProfileViet là đồ án chuyên ngành xây dựng website hỗ trợ người lao động tạo, quản lý và chia sẻ hồ sơ tìm việc. Khách truy cập có thể khám phá các hồ sơ đã công khai và lọc theo nhóm ngành.
+<h1 align="center">ProfileViet</h1>
+
+<p align="center">
+  Website tạo, quản lý và chia sẻ hồ sơ tìm việc cho người lao động.
+</p>
+
+<p align="center">
+  Đồ án chuyên ngành · ASP.NET Core MVC · .NET 10 · SQL Server
+</p>
 
 ## Tính năng
 
-| Đối tượng | Tính năng |
-| --- | --- |
-| Khách truy cập | Xem hồ sơ công khai, lọc theo nhóm ngành và duyệt kết quả theo trang. |
-| Người tìm việc | Đăng ký, đăng nhập, cập nhật thông tin cá nhân và ảnh đại diện. Tạo hồ sơ với kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề mong muốn. Chọn công khai bản cơ bản hoặc đầy đủ, chia sẻ liên kết và thu hồi công khai. |
-| Quản trị viên | Quản lý nhóm ngành, ngành nghề, kỹ năng, bằng cấp và chứng chỉ. Tìm kiếm và lọc danh mục theo trạng thái. Quản lý trạng thái tài khoản người tìm việc và xem báo cáo thống kê theo tháng, năm và nhóm ngành. |
+### Người tìm việc
 
-## Công nghệ
+- Đăng ký, đăng nhập, cập nhật thông tin cá nhân và ảnh đại diện.
+- Tạo hồ sơ với kinh nghiệm làm việc, kỹ năng, bằng cấp, chứng chỉ và ngành nghề mong muốn.
+- Công khai bản cơ bản hoặc đầy đủ, chia sẻ liên kết và thu hồi công khai khi cần.
 
-- ASP.NET Core MVC trên .NET 10, C# và Razor.
-- Entity Framework Core và SQL Server.
-- HTML, CSS và JavaScript thuần. Giao diện tiếng Việt dùng font Be Vietnam Pro.
+### Khách truy cập
+
+- Xem hồ sơ công khai, lọc theo nhóm ngành và duyệt kết quả theo trang.
+
+### Quản trị viên
+
+- Quản lý nhóm ngành, ngành nghề, kỹ năng, bằng cấp và chứng chỉ. Tìm kiếm danh mục và lọc theo trạng thái.
+- Quản lý trạng thái tài khoản người tìm việc.
+- Xem số đăng ký theo tháng, năm và số hồ sơ theo nhóm ngành.
 
 ## Chạy trên máy cá nhân
 
@@ -43,7 +57,15 @@ dotnet run --launch-profile http
 
 Mở [http://localhost:5262](http://localhost:5262). Biến môi trường trên ghi đè `ConnectionStrings:DefaultConnection` cho phiên PowerShell hiện tại. Khi mở terminal mới, đặt lại biến trước khi chạy. Để kiểm tra biên dịch riêng, dùng `dotnet build` trong thư mục `WebTimViec`.
 
-### 4. Thiết lập tài khoản quản trị để chạy thử
+## Chạy thử các chức năng
+
+### Hồ sơ công khai
+
+1. Đăng ký, đăng nhập và tạo một hồ sơ.
+2. Chọn ngành nghề mong muốn, sau đó bấm **Công khai đầy đủ** trong mục **Hồ sơ của tôi**.
+3. Mở trang chủ trong cửa sổ riêng tư, chọn nhóm ngành tương ứng và bấm **Xem hồ sơ**.
+
+### Trang quản trị
 
 Đăng ký một tài khoản dùng cho quản trị trên website. Sau đó chạy đoạn SQL dưới đây trên **cơ sở dữ liệu cục bộ** và thay `ten_dang_nhap_admin` bằng tên đăng nhập đã tạo.
 
@@ -60,7 +82,9 @@ WHERE nguoiDung.TenDangNhap = N'ten_dang_nhap_admin'
 
 Đăng xuất rồi đăng nhập lại bằng tài khoản này để vào trang quản trị. Khi đã đăng nhập, bạn cũng có thể mở [trang tổng quan quản trị](http://localhost:5262/Admin/Dashboard/Index).
 
-## Cấu trúc thư mục
+## Mã nguồn
+
+Giao diện dùng Razor, HTML, CSS và JavaScript thuần với font Be Vietnam Pro. Ứng dụng dùng Entity Framework Core để truy cập SQL Server.
 
 ```text
 database/                Script khởi tạo SQL Server
