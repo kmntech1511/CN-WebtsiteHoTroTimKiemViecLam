@@ -18,8 +18,7 @@
     max-width: 12ch;
     margin: 16px 0;
     font-size: clamp(2.5rem, 5vw, 4.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.045em;
+    line-height: 1.2;
 }
 
 .about-intro h1 em {

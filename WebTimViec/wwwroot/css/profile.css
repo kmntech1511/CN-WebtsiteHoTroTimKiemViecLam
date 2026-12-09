@@ -11,7 +11,6 @@
 }
 .profile-heading h1 {
   font-size:38px;
-  letter-spacing:-1px;
   margin:10px 0 4px
 }
 .profile-heading p,.profile-user-card p,.profile-user-card small,.completion-card p,.resume-section-heading p,.resume-card p {
@@ -43,7 +42,7 @@
   background:#dbeafe;
   color:var(--primary);
   font-size:25px;
-  font-weight:800
+  font-weight:700
 }
 .profile-user-card h2 {
   font-size:20px;
@@ -184,7 +183,7 @@
   padding:8px 13px;
   color:var(--primary);
   font-size:13px;
-  font-weight:700;
+  font-weight:600;
   text-decoration:none;
   background:#fff
 }
@@ -413,7 +412,7 @@
   cursor: pointer;
   font: inherit;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 8px 6px;
 }
 
@@ -669,7 +668,7 @@
   background: #dbeafe;
   color: var(--primary);
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 700;
   overflow: hidden;
 }
 
@@ -852,7 +851,7 @@
     border-radius: 50%;
     background: #c9f3da;
     color: #146c43;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .profile-photo-field {

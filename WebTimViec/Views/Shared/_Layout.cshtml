@@ -5,6 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="~/images/favicon/favicon.svg" />
         <title>@ViewData["Title"] - ProfileViet</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/profile-menu.css" asp-append-version="true" />
     </head>
@@ -73,26 +76,26 @@
 
 <footer class="site-footer">
     <div class="container footer-grid">
-        <div>
+        <div class="footer-intro">
             <a class="brand footer-brand" asp-controller="Home" asp-action="Index">
-                <img class="brand-logo" src="~/images/branding/logo-full.svg" alt="WebTimViec" />
+                <img src="~/images/branding/logo-icon.svg" width="36" height="36" alt="" />
+                <span>ProfileViet</span>
             </a>
-            <p>Nền tảng hỗ trợ người lao động xây dựng và giới thiệu hồ sơ tìm việc chuyên nghiệp.</p>
+            <p>Tạo và chia sẻ hồ sơ tìm việc với kinh nghiệm, kỹ năng và bằng cấp của bạn.</p>
         </div>
-        <div>
-            <h3>Khám phá</h3>
-            <a href="/Home/Index#categories">Nhóm ngành</a>
-            <a href="/Home/Index#how-it-works">Cách hoạt động</a>
-        </div>
-        <div>
-            <h3>Hỗ trợ</h3>
-            <a asp-controller="Home" asp-action="Privacy">Chính sách bảo mật</a>
-            <a href="mailto:hotro@webtimviec.local">Liên hệ hỗ trợ</a>
-        </div>
+        <nav aria-labelledby="footer-discover-title">
+            <h3 id="footer-discover-title">Khám phá</h3>
+            <a asp-controller="Home" asp-action="Index" asp-fragment="categories">Nhóm ngành</a>
+            <a asp-controller="Home" asp-action="Index" asp-fragment="public-resumes">Hồ sơ công khai</a>
+            <a asp-controller="Home" asp-action="Index" asp-fragment="how-it-works">Hướng dẫn tạo hồ sơ</a>
+        </nav>
+        <nav aria-labelledby="footer-info-title">
+            <h3 id="footer-info-title">Thông tin</h3>
+            <a asp-controller="Home" asp-action="About">Giới thiệu ProfileViet</a>
+        </nav>
     </div>
     <div class="container footer-bottom">
-        <span>&copy; @DateTime.Now.Year ProfileViet</span>
-        <span>Đồ án chuyên ngành</span>
+        <span>&copy; @DateTime.Now.Year ProfileViet <span aria-hidden="true">·</span> Đồ án chuyên ngành</span>
     </div>
 </footer>
 

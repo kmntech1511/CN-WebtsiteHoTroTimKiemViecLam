@@ -24,8 +24,7 @@
 }
 .auth-intro h1 {
   font-size:38px;
-  line-height:1.15;
-  letter-spacing:-1px;
+  line-height: 1.2;
   margin:22px 0
 }
 .auth-intro p {
