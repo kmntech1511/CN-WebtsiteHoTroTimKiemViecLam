@@ -88,14 +88,21 @@
             <a asp-controller="Home" asp-action="Index" asp-fragment="categories">Nhóm ngành</a>
             <a asp-controller="Home" asp-action="Index" asp-fragment="public-resumes">Hồ sơ công khai</a>
             <a asp-controller="Home" asp-action="Index" asp-fragment="how-it-works">Hướng dẫn tạo hồ sơ</a>
-        </nav>
-        <nav aria-labelledby="footer-info-title">
-            <h3 id="footer-info-title">Thông tin</h3>
             <a asp-controller="Home" asp-action="About">Giới thiệu ProfileViet</a>
         </nav>
-    </div>
-    <div class="container footer-bottom">
-        <span>&copy; @DateTime.Now.Year ProfileViet <span aria-hidden="true">·</span> Đồ án chuyên ngành</span>
+        <section class="footer-contact" aria-labelledby="footer-contact-title">
+            <h3 id="footer-contact-title">Liên hệ với chúng tôi</h3>
+            <address>
+                <div>
+                    <span>Điện thoại</span>
+                    <a href="tel:+84947045501">0947 045 501</a>
+                </div>
+                <div>
+                    <span>Email</span>
+                    <a href="mailto:buufact1511@gmail.com">buufact1511@gmail.com</a>
+                </div>
+            </address>
+        </section>
     </div>
 </footer>
 
